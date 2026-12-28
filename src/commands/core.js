@@ -1,4 +1,5 @@
 import os from "node:os";
+import sharp from "sharp";
 import { config } from "../config.js";
 import { registerCommand, listCommands } from "./registry.js";
 
@@ -41,7 +42,11 @@ command("menu", "MENU", "Show all available commands", async (ctx) => {
     return ctx.sock.sendMessage(ctx.chat, { video: { url: config.menuVideoUrl }, caption: menuText }, { quoted: ctx.message });
   }
   if (config.menuMedia !== "text" && config.menuImageUrl) {
-    return ctx.sock.sendMessage(ctx.chat, { image: { url: config.menuImageUrl }, caption: menuText }, { quoted: ctx.message });
+    const response = await fetch(config.menuImageUrl, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error("Menu image request failed: " + response.status);
+    const source = Buffer.from(await response.arrayBuffer());
+    const image = await sharp(source).png().toBuffer();
+    return ctx.sock.sendMessage(ctx.chat, { image, caption: menuText }, { quoted: ctx.message });
   }
   return reply(ctx, menuText);
 }, { aliases: ["help", "commands"] });

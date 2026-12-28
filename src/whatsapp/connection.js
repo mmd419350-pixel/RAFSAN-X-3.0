@@ -101,7 +101,7 @@ async function handleIncoming(sock, message) {
       }
     }
 
-    if (groupSettings.antilink && /https?:\\/\\/(chat\\.whatsapp\\.com|wa\\.me)\\//i.test(body) && !isAdmin && !owner && botIsAdmin) {
+    if (groupSettings.antilink && /https?:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(body) && !isAdmin && !owner && botIsAdmin) {
       await sock.sendMessage(chat, { delete: message.key });
       return;
     }

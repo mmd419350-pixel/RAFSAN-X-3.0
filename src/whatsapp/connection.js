@@ -180,7 +180,7 @@ export async function startWhatsApp() {
   });
   sock.ev.on("creds.update", saveCreds);
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
-    if (qr && !sock.authState.creds.registered && config.pairingNumber && !reconnecting) {
+    if (qr && !state.creds.registered && /^\d{10,15}$/.test(config.pairingNumber) && !reconnecting) {
       reconnecting = true;
       try {
         console.log("📲 Session not linked. Requesting a WhatsApp pairing code...");
@@ -193,7 +193,7 @@ export async function startWhatsApp() {
         console.log("⚠️ Keep this code private. Never share it with anyone.");
       } catch (error) {
         console.error("❌ Pairing code request failed:", error.message);
-        console.error("Check PAIRING_NUMBER in config.js / .env (country code + number, digits only) and try again.");
+        console.error("Check PAIRING_NUMBER in .env (country code + number, digits only; 10–15 digits) and try again.");
       } finally {
         reconnecting = false;
       }

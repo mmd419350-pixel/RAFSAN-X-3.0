@@ -81,7 +81,3 @@ add("goodnight", "QUOTES", "Send a friendly good-night message", async (ctx) => 
 add("quote2", "QUOTES", "Share an additional positive quote", async (ctx) => send(ctx,["ধৈর্য আর নিয়মিত চেষ্টা কঠিন কাজকেও সহজ করে।","সততা এমন সম্পদ, যা বিশ্বাস তৈরি করে।","আজকের ছোট অগ্রগতিও অগ্রগতি।"][Math.floor(Math.random()*3)]));
 add("why", "FUN", "Give a playful random why answer", async (ctx) => send(ctx,arg(ctx)?"কারণ প্রতিটি ঘটনার পেছনে কোনো না কোনো কারণ থাকে!":"Usage: .why <question>"));
 add("teddy", "FUN", "Send a friendly teddy bear message", async (ctx) => send(ctx,"🧸 একটি ছোট্ট ভার্চুয়াল টেডি—ভালো থেকো, হাসিখুশি থেকো!"));
-add("groupstatus", "GROUP", "Show current group protection status", async (ctx) => {
-  if(!ctx.isGroup)return send(ctx,"This command works in groups only.");
-  const s=ctx.groupSettings||{}; return send(ctx,"⚙️ Group status\n"+Object.entries(s).map(([k,v])=>k+": "+(v?"ON":"OFF")).join("\n"));
-});

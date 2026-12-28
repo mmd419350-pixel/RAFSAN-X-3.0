@@ -1,0 +1,48 @@
+import { registerCommand } from "./registry.js";
+import { config } from "../config.js";
+import { randomUUID, createHash } from "node:crypto";
+
+const add = (name, category, description, execute, aliases = []) =>
+  registerCommand({ name, category, description, execute, aliases });
+const send = (ctx, value) => ctx.sock.sendMessage(ctx.chat, { text: String(value) }, { quoted: ctx.message });
+const arg = (ctx) => String(ctx.rawArgs || "").trim();
+const numberList = (ctx) => arg(ctx).split(/[\\s,]+/).filter(Boolean).map(Number);
+const validNums = (xs) => xs.length > 0 && xs.every(Number.isFinite);
+
+add("alive","GENERAL","Check whether the bot is online",async(ctx)=>send(ctx,"🟢 RAFSAN-X 3.0 is online."));
+add("echo","GENERAL","Repeat supplied text",async(ctx)=>send(ctx,arg(ctx)||"Usage: .echo <text>"),["ech"]);
+add("perf","GENERAL","Show process performance information",async(ctx)=>send(ctx,`⚡ Performance\\nUptime: ${Math.floor(process.uptime())}s\\nMemory: ${(process.memoryUsage().rss/1024/1024).toFixed(1)} MB\\nNode: ${process.version}`),["prf"]);
+add("charcount","ULTIMATE-TOOLS","Count characters in text",async(ctx)=>send(ctx,arg(ctx)?`Characters: ${[...arg(ctx)].length}`:"Usage: .charcount <text>"),["chrc"]);
+add("counttext","ULTIMATE-TOOLS","Count words, lines and characters",async(ctx)=>{const s=arg(ctx);if(!s)return send(ctx,"Usage: .counttext <text>");return send(ctx,`Words: ${s.trim().split(/\\s+/).length}\\nLines: ${s.split(/\\r?\\n/).length}\\nCharacters: ${[...s].length}`);},["cnt"]);
+add("alternating","ULTIMATE-TOOLS","Convert text to alternating letter case",async(ctx)=>{const s=arg(ctx);if(!s)return send(ctx,"Usage: .alternating <text>");let n=0;return send(ctx,[...s].map(c=>/[a-z]/i.test(c)?(n++%2?c.toLowerCase():c.toUpperCase()):c).join(""));},["alt"]);
+add("anagram","ULTIMATE-TOOLS","Compare two words for anagram match",async(ctx)=>{const [a,b]=arg(ctx).split("|").map(x=>x.trim().toLowerCase().replace(/[^\\p{L}\\p{N}]/gu,""));if(!a||!b)return send(ctx,"Usage: .anagram word1 | word2");return send(ctx,[...a].sort().join("")===[...b].sort().join("")?"✅ Anagrams":"❌ Not anagrams");},["ang"]);
+add("average","ULTIMATE-TOOLS","Calculate the average of numbers",async(ctx)=>{const xs=numberList(ctx);if(!validNums(xs))return send(ctx,"Usage: .average 10 20 30");return send(ctx,"Average: "+xs.reduce((a,b)=>a+b,0)/xs.length);},["avr"]);
+add("median","ULTIMATE-TOOLS","Calculate the median of numbers",async(ctx)=>{const xs=numberList(ctx).sort((a,b)=>a-b);if(!validNums(xs))return send(ctx,"Usage: .median 10 20 30");const m=Math.floor(xs.length/2);return send(ctx,"Median: "+(xs.length%2?xs[m]:(xs[m-1]+xs[m])/2));},["mdn"]);
+add("binary","ULTIMATE-TOOLS","Convert a decimal integer to binary",async(ctx)=>{const n=Number(arg(ctx));if(!Number.isSafeInteger(n))return send(ctx,"Usage: .binary <integer>");return send(ctx,n.toString(2));},["bnr"]);
+add("decimal","ULTIMATE-TOOLS","Convert a binary, octal or hexadecimal value to decimal",async(ctx)=>{const [v,baseText]=arg(ctx).split(/\\s+/);const base=Number(baseText||"16");if(!v||![2,8,16].includes(base)||!new RegExp(base===2?"^[01]+$":base===8?"^[0-7]+$":"^[0-9a-f]+$","i").test(v))return send(ctx,"Usage: .decimal <value> <base: 2|8|16>");return send(ctx,parseInt(v,base));},["dcm"]);
+add("hexadecimal","ULTIMATE-TOOLS","Convert a decimal integer to hexadecimal",async(ctx)=>{const n=Number(arg(ctx));if(!Number.isSafeInteger(n))return send(ctx,"Usage: .hexadecimal <integer>");return send(ctx,n.toString(16).toUpperCase());},["hxd"]);
+add("octal","ULTIMATE-TOOLS","Convert a decimal integer to octal",async(ctx)=>{const n=Number(arg(ctx));if(!Number.isSafeInteger(n))return send(ctx,"Usage: .octal <integer>");return send(ctx,n.toString(8));},["oct"]);
+add("factorial","ULTIMATE-TOOLS","Calculate factorial for integers 0 to 170",async(ctx)=>{const n=Number(arg(ctx));if(!Number.isInteger(n)||n<0||n>170)return send(ctx,"Usage: .factorial <integer 0-170>");let x=1;for(let i=2;i<=n;i++)x*=i;return send(ctx,String(x));},["fctr"]);
+add("fibonacci","ULTIMATE-TOOLS","Show a Fibonacci number (index 0-1000)",async(ctx)=>{const n=Number(arg(ctx));if(!Number.isInteger(n)||n<0||n>1000)return send(ctx,"Usage: .fibonacci <index 0-1000>");let a=0n,b=1n;for(let i=0;i<n;i++)[a,b]=[b,a+b];return send(ctx,String(a));},["fbn"]);
+add("gcd","ULTIMATE-TOOLS","Find greatest common divisor",async(ctx)=>{const xs=numberList(ctx);if(!validNums(xs)||!xs.every(Number.isSafeInteger))return send(ctx,"Usage: .gcd 24 36");const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return send(ctx,xs.reduce(gcd));});
+add("lcm","ULTIMATE-TOOLS","Find least common multiple",async(ctx)=>{const xs=numberList(ctx);if(!validNums(xs)||!xs.every(Number.isSafeInteger))return send(ctx,"Usage: .lcm 4 6");const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);return send(ctx,xs.reduce((a,b)=>a===0||b===0?0:Math.abs(a/gcd(a,b)*b)));});
+add("primecheck","ULTIMATE-TOOLS","Check whether an integer is prime",async(ctx)=>{const n=Number(arg(ctx));if(!Number.isSafeInteger(n)||n<0)return send(ctx,"Usage: .primecheck <non-negative integer>");let p=n>=2;for(let i=2;p&&i<=Math.sqrt(n);i++)if(n%i===0)p=false;return send(ctx,p?"✅ Prime number":"Not a prime number");},["prm"]);
+add("palindrome","ULTIMATE-TOOLS","Check whether text is a palindrome",async(ctx)=>{const s=arg(ctx).toLowerCase().replace(/[^\\p{L}\\p{N}]/gu,"");if(!s)return send(ctx,"Usage: .palindrome <text>");return send(ctx,s===[...s].reverse().join("")?"✅ Palindrome":"Not a palindrome");},["pln"]);
+add("randomnumber","ULTIMATE-TOOLS","Generate a random integer in a range",async(ctx)=>{const [a,b]=numberList(ctx);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a>b||b-a>1e9)return send(ctx,"Usage: .randomnumber <min> <max>");return send(ctx,String(a+Math.floor(Math.random()*(b-a+1))));},["rnd"]);
+add("reverseword","ULTIMATE-TOOLS","Reverse the order of words",async(ctx)=>{const s=arg(ctx);return send(ctx,s?s.split(/\\s+/).reverse().join(" "):"Usage: .reverseword <text>");},["rvrs"]);
+add("sentencecase","ULTIMATE-TOOLS","Convert text to sentence case",async(ctx)=>{const s=arg(ctx);return send(ctx,s?s.toLowerCase().replace(/(^|[.!?]\\s+)(\\p{L})/gu,(_,a,b)=>a+b.toUpperCase()):"Usage: .sentencecase <text>");},["snt"]);
+add("titlecase","ULTIMATE-TOOLS","Convert text to title case",async(ctx)=>{const s=arg(ctx);return send(ctx,s?s.toLowerCase().replace(/\\b\\p{L}/gu,c=>c.toUpperCase()):"Usage: .titlecase <text>");},["ttl"]);
+add("smallcaps","ULTIMATE-TOOLS","Convert Latin text to small-cap style",async(ctx)=>{const map={a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ғ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"ꜱ",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"};const s=arg(ctx);return send(ctx,s?[...s].map(c=>map[c.toLowerCase()]||c).join(""):"Usage: .smallcaps <text>");},["smll"]);
+add("timestamp","ULTIMATE-TOOLS","Show current Unix timestamp",async(ctx)=>send(ctx,String(Math.floor(Date.now()/1000))),["tms","unix"]);
+add("today","ULTIMATE-TOOLS","Show today's date in Bangladesh",async(ctx)=>send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,dateStyle:"full"}).format(new Date())),["tdy"]);
+add("tomorrow","ULTIMATE-TOOLS","Show tomorrow's date in Bangladesh",async(ctx)=>{const d=new Date();d.setDate(d.getDate()+1);return send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,dateStyle:"full"}).format(d));},["tmr"]);
+add("yesterday","ULTIMATE-TOOLS","Show yesterday's date in Bangladesh",async(ctx)=>{const d=new Date();d.setDate(d.getDate()-1);return send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,dateStyle:"full"}).format(d));},["yst"]);
+add("month","ULTIMATE-TOOLS","Show current month",async(ctx)=>send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,month:"long",year:"numeric"}).format(new Date())),["mnth"]);
+add("year","ULTIMATE-TOOLS","Show current year",async(ctx)=>send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,year:"numeric"}).format(new Date())));
+add("uuidgen","ULTIMATE-TOOLS","Generate a UUID",async(ctx)=>send(ctx,randomUUID()),["udg"]);
+add("base64","TOOLS","Encode text as Base64",async(ctx)=>{const s=arg(ctx);return send(ctx,s?Buffer.from(s,"utf8").toString("base64"):"Usage: .base64 <text>"),["bs6"]);
+add("urlencode2","ULTIMATE-TOOLS","URL-encode text",async(ctx)=>send(ctx,arg(ctx)?encodeURIComponent(arg(ctx)):"Usage: .urlencode2 <text>"),["urln"]);
+add("urldecode","UTILITY","Decode URL-encoded text",async(ctx)=>{try{return send(ctx,decodeURIComponent(arg(ctx)));}catch{return send(ctx,"Invalid encoded text.");}},["urld"]);
+add("md5","ULTIMATE-TOOLS","Create an MD5 digest of text",async(ctx)=>send(ctx,arg(ctx)?createHash("md5").update(arg(ctx)).digest("hex"):"Usage: .md5 <text>"));
+add("sha1","ULTIMATE-TOOLS","Create a SHA-1 digest of text",async(ctx)=>send(ctx,arg(ctx)?createHash("sha1").update(arg(ctx)).digest("hex"):"Usage: .sha1 <text>"),["sh1"]);
+add("sha256","ULTIMATE-TOOLS","Create a SHA-256 digest of text",async(ctx)=>send(ctx,arg(ctx)?createHash("sha256").update(arg(ctx)).digest("hex"):"Usage: .sha256 <text>"),["sh2"]);

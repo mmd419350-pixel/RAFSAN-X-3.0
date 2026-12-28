@@ -1,4 +1,5 @@
 import { registerCommand } from "./registry.js";
+import { evaluateArithmetic } from "../lib/safe-math.js";
 
 const add = (name, category, description, execute, aliases = []) =>
   registerCommand({ name, category, description, execute, aliases });
@@ -81,16 +82,15 @@ add("setrules", "GROUP", "Save group rules (admins only)", async (ctx) => {
   await ctx.store.set("rules:" + ctx.chat, "📜 GROUP RULES\n" + value);
   return send(ctx, "✅ Group rules saved.");
 });
-add("calc", "TOOLS", "Calculate a basic arithmetic expression", async (ctx) => {
+add("calc", "TOOLS", "Safely calculate a basic arithmetic expression", async (ctx) => {
   const value = arg(ctx);
-  if (!value || value.length > 80 || !/^[0-9+\-*/().%\s]+$/.test(value)) return send(ctx, "ব্যবহার: .calc 120*(5+2) — শুধু সাধারণ গণিতের চিহ্ন ব্যবহার করুন।");
+  if (!value) return send(ctx, "ব্যবহার: .calc 120*(5+2) — +, -, *, /, %, এবং বন্ধনী ব্যবহার করুন।");
   try {
-    const tokens = value.match(/(?:\d+(?:\.\d*)?|\.\d+|[()+*/%\-])/g) || [];
-    if (tokens.join("") !== value.replace(/\s/g, "")) throw new Error("invalid");
-    const result = Function('"use strict"; return (' + value + ')')();
-    if (!Number.isFinite(result)) throw new Error("invalid");
+    const result = evaluateArithmetic(value);
     return send(ctx, "🧮 Result: " + result);
-  } catch { return send(ctx, "সমীকরণটি সঠিক নয়।"); }
+  } catch {
+    return send(ctx, "সমীকরণটি সঠিক নয় বা শূন্য দিয়ে ভাগ করা হয়েছে।");
+  }
 });
 add("circle", "TOOLS", "Calculate circle area and circumference", async (ctx) => {
   const r = Number(ctx.args[0]);

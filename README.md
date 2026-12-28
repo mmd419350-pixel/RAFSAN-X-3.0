@@ -339,7 +339,7 @@ The owner can always use commands in every mode. The selected mode is saved in t
 
 ### 👥 Group join requests
 - `.joinrequests` — list pending join requests (group admins only; phone identifiers are masked).
-- `.acceptrequest <number>` / `.rejectrequest <number>` — approve or reject one selected request. No bulk approval/rejection command is provided.
+- `.acceptrequest <token>` / `.rejectrequest <token>` — approve or reject one selected request. No bulk approval/rejection command is provided.
 
 ### 🔒 View Once command policy
 

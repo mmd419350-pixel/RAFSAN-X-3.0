@@ -327,6 +327,17 @@ Owner-only command: `.mode` (aliases: `.botmode`, `.setmode`). Run it without an
 
 The owner can always use commands in every mode. The selected mode is saved in the bot data store and survives restarts.
 
+### ✍️ Text font tools
+- `.font <style> <text>` — convert Latin letters and digits to Unicode styles: bold, italic, bolditalic, script, fraktur, double, monospace, sansbold, circle, fullwidth.
+- `.allfont <text>` — preview the text in every supported style.
+
+### 📦 Developer tools
+- `.npm <package-name>` — look up public npm package metadata, latest version, license, homepage and repository.
+
+### 👥 Group join requests
+- `.joinrequests` — list pending join requests (group admins only; phone identifiers are masked).
+- `.acceptrequest <number>` / `.rejectrequest <number>` — approve or reject one selected request. No bulk approval/rejection command is provided.
+
 ### 🔒 View Once command policy
 
 - `.vv` / `.viewonce` / `.vo` displays safe usage guidance only. It does not download, copy or repost View Once media. Ask the sender to resend the media normally if you need a copy.

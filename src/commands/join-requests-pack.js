@@ -1,6 +1,8 @@
 import { registerCommand } from "./registry.js";
+import { createHash } from "node:crypto";
 
 const send = (ctx, text) => ctx.sock.sendMessage(ctx.chat, { text }, { quoted: ctx.message });
+const requestToken = (jid) => createHash("sha256").update(String(jid)).digest("hex").slice(0, 7).toUpperCase();
 async function pendingRequests(ctx) {
   if (!ctx.isGroup) throw new Error("এই কমান্ড শুধু গ্রুপে ব্যবহার করা যাবে।");
   if (!ctx.isAdmin && !ctx.isOwner) throw new Error("শুধু গ্রুপ অ্যাডমিন ব্যবহার করতে পারবেন।");
@@ -20,13 +22,12 @@ registerCommand({
     try {
       const list = await pendingRequests(ctx);
       if (!list?.length) return send(ctx, "📥 কোনো pending join request নেই।");
-      const lines = list.slice(0, 30).map((item, index) => {
-        const digits = String(item.jid || "").replace(/\D/g, "");
-        return (index + 1) + ". " + (digits.length >= 4 ? "••••" + digits.slice(-4) : "Pending member");
-      });
+      const lines = list.slice(0, 30).map((item) =>
+        "• " + requestToken(item.jid) + " — " + (String(item.jid || "").includes("@lid") ? "Private member ID" : "••••" + String(item.jid || "").replace(/\D/g, "").slice(-4))
+      );
       return send(ctx, "📥 PENDING JOIN REQUESTS: " + list.length + "\n" + lines.join("\n") +
         (list.length > 30 ? "\n…আরও " + (list.length - 30) + "টি" : "") +
-        "\n\nএকটি নির্দিষ্ট request approve: .acceptrequest <number>\nReject: .rejectrequest <number>");
+        "\n\nএকটি নির্দিষ্ট request approve: .acceptrequest <token>\nReject: .rejectrequest <token>");
     } catch (error) {
       return send(ctx, "❌ " + error.message);
     }
@@ -34,11 +35,11 @@ registerCommand({
 });
 async function decide(ctx, action) {
   try {
-    const index = Number(ctx.args?.[0]);
-    if (!Number.isInteger(index) || index < 1) return send(ctx, "ব্যবহার: ." + (action === "approve" ? "acceptrequest" : "rejectrequest") + " <request number>");
+    const token = String(ctx.args?.[0] || "").toUpperCase();
+    if (!/^[A-F0-9]{7}$/.test(token)) return send(ctx, "ব্যবহার: ." + (action === "approve" ? "acceptrequest" : "rejectrequest") + " <request token>");
     const list = await pendingRequests(ctx);
-    const target = list?.[index - 1]?.jid;
-    if (!target) return send(ctx, "এই নম্বরে pending request পাওয়া যায়নি। .joinrequests দিয়ে আবার তালিকা দেখুন।");
+    const target = list?.find((item) => requestToken(item.jid) === token)?.jid;
+    if (!target) return send(ctx, "এই token-এর pending request পাওয়া যায়নি। .joinrequests দিয়ে আবার তালিকা দেখুন।");
     await ctx.sock.groupRequestParticipantsUpdate(ctx.chat, [target], action);
     return send(ctx, action === "approve" ? "✅ Join request approved." : "🚫 Join request rejected.");
   } catch (error) {

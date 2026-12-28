@@ -132,3 +132,5 @@ import "./safe-pack.js";
 import "./feature-pack.js";
 
 import "./mega-pack.js";
+
+import "./automation-pack.js";

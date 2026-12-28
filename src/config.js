@@ -1,3 +1,9 @@
+try {
+  if (typeof process.loadEnvFile === "function") process.loadEnvFile(".env");
+} catch (error) {
+  if (error?.code !== "ENOENT") console.warn("[CONFIG] Could not load .env:", error.message);
+}
+
 const numberOrEmpty = (value = "") => String(value).replace(/[^0-9]/g, "");
 
 export const config = Object.freeze({
@@ -18,6 +24,8 @@ export const config = Object.freeze({
 export function validateConfig() {
   const warnings = [];
   if (!["en", "bn"].includes(config.language)) warnings.push("LANGUAGE must be en or bn; menu will use English.");
-  if (!["private", "public"].includes(config.mode)) warnings.push("BOT_MODE must be private or public.");
+  if (!["private", "public", "groups", "dms", "admins", "silent"].includes(config.mode)) warnings.push("BOT_MODE must be private, public, groups, dms, admins or silent.");
+  if (config.ownerNumber && !/^\d{10,15}$/.test(config.ownerNumber)) warnings.push("OWNER_NUMBER should contain 10–15 digits including the country code.");
+  if (config.pairingNumber && !/^\d{10,15}$/.test(config.pairingNumber)) warnings.push("PAIRING_NUMBER should contain 10–15 digits including the country code.");
   return warnings;
 }

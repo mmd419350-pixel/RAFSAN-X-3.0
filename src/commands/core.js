@@ -143,7 +143,7 @@ command("mode", "OWNER", "View or change bot access mode", async (ctx) => {
   if (!Object.hasOwn(modes, choice)) {
     return reply(ctx, "❌ Unknown mode. Use .mode to view the available modes.");
   }
-  const next = choice === "default" ? "public" : choice === "silent" ? "private" : choice;
+  const next = choice === "default" ? "public" : choice;
   await ctx.store.set("mode", next);
   return reply(ctx, "✅ BOT MODE UPDATED\n\n" + modes[choice].title + "\n" + modes[choice].detail + "\n\nCurrent mode saved permanently.");
 }, { aliases: ["botmode", "setmode"] });

@@ -93,7 +93,7 @@ async function handleIncoming(sock, message) {
 
   const ctx = {
     sock, message, chat, sender, senderJid, body, args, rawArgs,
-    isGroup, isOwner: owner, isAdmin, groupSettings,
+    isGroup, isOwner: owner, isAdmin, botIsAdmin, groupSettings,
     store: globalStore,
     async saveGroupSetting(key, value) {
       const next = { ...groupStore.get(chat, {}), [key]: value };

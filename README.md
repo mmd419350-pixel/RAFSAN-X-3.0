@@ -6,11 +6,11 @@
 
 **A modular WhatsApp automation bot powered by Node.js + Baileys**
 
-[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.9%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
 [![Commands](https://img.shields.io/badge/COMMANDS-LIVE-00E5FF?style=for-the-badge)](#-command-matrix)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
-[![Runtime](https://img.shields.io/badge/RUNTIME-NODE_22%2B-111111?style=for-the-badge)](#-installation)
+[![Runtime](https://img.shields.io/badge/RUNTIME-NODE_22.9%2B-111111?style=for-the-badge)](#-installation)
 
 ```text
 ╔════════════════════════════════════════════════════════════╗
@@ -209,10 +209,13 @@ npm start
 ```
 
 ### Pair WhatsApp
-1. Set `PAIRING_NUMBER` in `.env` (or `pairingNumber` in `src/config.js`); if blank, the bot uses `OWNER_NUMBER`.\n2. Start the bot and wait for the pairing code in your own terminal.
-3. Open WhatsApp → **Linked Devices**.
-4. Choose **Link a Device** → **Link with phone number instead**.
-5. Enter the code shown by your own bot process.
+
+1. Open the project `.env` file (copy `.env.example` if it does not exist).
+2. Set `PAIRING_NUMBER=8801XXXXXXXXX` to the WhatsApp number you want to link. Use country code `880` and remove the first local `0`.
+3. Set `OWNER_NUMBER=8801XXXXXXXXX` to the owner number for owner-only commands. If `PAIRING_NUMBER` is blank, it falls back to `OWNER_NUMBER`.
+4. Start the bot and wait for the pairing code in your own terminal.
+5. Open WhatsApp → **Linked Devices** → **Link a Device** → **Link with phone number instead**.
+6. Enter the code shown by your own bot process.
 
 Keep the pairing code private. The session is stored in `.auth/`; do not upload or share it.
 

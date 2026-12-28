@@ -58,7 +58,7 @@ add("kickadmins", "GROUP-ADMIN", "Remove admins only with creator-level bot perm
   const botId = jidNum(ctx.sock.user?.id);
   const botParticipant = meta.participants.find((p) => jidNum(p.id) === botId);
   if (botParticipant?.admin !== "superadmin") return send(ctx, "⛔ WhatsApp permission অনুযায়ী বটকে group creator/superadmin হতে হবে।");
-  const targets = meta.participants.filter((p) => p.admin && p.admin !== "superadmin" && jidNum(p.id) !== botId).map((p) => p.id);
+  const targets = meta.participants.filter((p) => p.admin && p.admin !== "superadmin" && jidNum(p.id) !== botId && jidNum(p.id) !== ctx.sender).map((p) => p.id);
   if (!targets.length) return send(ctx, "কোনো removable admin পাওয়া যায়নি।");
   let done = 0;
   for (let i = 0; i < targets.length; i += 5) {

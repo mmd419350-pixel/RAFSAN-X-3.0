@@ -1,8 +1,6 @@
 import { registerCommand } from "./registry.js";
 import { Sticker, StickerTypes } from "wa-sticker-formatter";
 import sharp from "sharp";
-import yts from "yt-search";
-import ytdl from "@distube/ytdl-core";
 
 const add=(name,category,description,execute,aliases=[])=>registerCommand({name,category,description,execute,aliases});
 const send=(ctx,text)=>ctx.sock.sendMessage(ctx.chat,{text},{quoted:ctx.message});
@@ -72,22 +70,4 @@ add("toimg","STICKERS","Convert a replied static sticker to PNG",async(ctx)=>{
  const png=await sharp(input,{animated:false}).png().toBuffer();
  return ctx.sock.sendMessage(ctx.chat,{image:png,caption:"Converted by RAFSAN-X 3.0"},{quoted:ctx.message});
 },["img"]);
-add("play","MUSIC","Search YouTube and send the selected audio",async(ctx)=>{
- const query=ctx.rawArgs.trim();if(!query)return send(ctx,"Usage: .play <song name>");
- if(query.length>150)return send(ctx,"Search query is too long.");
- const result=await yts(query);const video=result.videos?.[0];
- if(!video)return send(ctx,"No matching YouTube video was found.");
- if(video.seconds>600)return send(ctx,"This audio is longer than the 10-minute safety limit.");
- await send(ctx,`🎵 ${video.title}\n⏱️ ${video.timestamp}\n🔗 ${video.url}\nPreparing audio…`);
- const info=await ytdl.getInfo(video.url);
- const format=ytdl.chooseFormat(info.formats,{quality:"highestaudio",filter:"audioonly"});
- if(!format?.url)return send(ctx,"No compatible audio stream is available for this video.");
- const stream=ytdl.downloadFromInfo(info,{format});
- const chunks=[];let size=0;
- for await(const chunk of stream){size+=chunk.length;if(size>18*1024*1024){stream.destroy();throw new Error("Audio exceeds 18 MB limit.");}chunks.push(chunk);}
- const audio=Buffer.concat(chunks);
- const container=String(format.container||"webm").toLowerCase();
- const mimeType=container==="mp4"?"audio/mp4":"audio/webm";
- const extension=container==="mp4"?"m4a":"webm";
- return ctx.sock.sendMessage(ctx.chat,{audio,mimetype:mimeType,fileName:(video.title.replace(/[\\/:*?\"<>|]/g,"_").slice(0,80)||"audio")+"."+extension,ptt:false},{quoted:ctx.message});
-},["song","ytaudio"]);
+

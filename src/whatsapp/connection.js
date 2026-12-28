@@ -3,6 +3,7 @@ import pino from "pino";
 import { config } from "../config.js";
 import { JsonStore } from "../store/json-store.js";
 import { getCommand } from "../commands/registry.js";
+import { normalizeJid, jidNumber } from "./jid.js";
 import "../commands/core.js";
 
 const logger = pino({ level: process.env.LOG_LEVEL || "silent" });

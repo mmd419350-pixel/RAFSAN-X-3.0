@@ -2,96 +2,138 @@
 
 # ⚡ RAFSAN-X 3.0
 
-### `[ SYSTEM ONLINE • WHATSAPP AUTOMATION ]`
+### `[ COMMAND MATRIX • GROUP DEFENCE • AUTOMATION CORE ]`
 
-**A modular WhatsApp bot built with Node.js + Baileys**
+**A modular WhatsApp automation bot powered by Node.js + Baileys**
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Baileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/)
-[![Commands](https://img.shields.io/badge/COMMANDS-145-00E5FF?style=for-the-badge)](#-command-dashboard)
-[![Status](https://img.shields.io/badge/PROJECT-MODULAR-8A2BE2?style=for-the-badge)](#-features)
+[![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
+[![Commands](https://img.shields.io/badge/COMMANDS-195-00E5FF?style=for-the-badge)](#-command-matrix)
+[![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
+[![Runtime](https://img.shields.io/badge/RUNTIME-NODE_20%2B-111111?style=for-the-badge)](#-installation)
 
 ```text
-╔══════════════════════════════════════════════╗
-║             RAFSAN-X 3.0 // CORE             ║
-║  STATUS    : ONLINE-READY                    ║
-║  ENGINE    : NODE.JS + BAILEYS                ║
-║  PREFIX    : .                                ║
-║  COMMANDS  : 145 REGISTERED                   ║
-║  ACCESS    : OWNER / GROUP PERMISSIONS        ║
-╚══════════════════════════════════════════════╝
+╔════════════════════════════════════════════════════════════╗
+║                 RAFSAN-X // CONTROL CENTER                 ║
+╠════════════════════════════════════════════════════════════╣
+║  CORE       :: WHATSAPP AUTOMATION / BAILEYS                ║
+║  RELEASE    :: 3.0.0                                        ║
+║  COMMANDS   :: 195 PRIMARY COMMANDS                         ║
+║  PREFIX     :: .                                            ║
+║  SECURITY   :: OWNER + GROUP ROLE CHECKS                    ║
+║  MODULES    :: 8 COMMAND PACKS                              ║
+║  STATUS     :: SOURCE CONFIGURED • LIVE PAIRING NOT CLAIMED ║
+╚════════════════════════════════════════════════════════════╝
 ```
 
-**FAST • MODULAR • CONFIGURABLE • SECURITY-AWARE**
+**FAST • MODULAR • CONFIGURABLE • PERMISSION-AWARE**
+
+[Repository](https://github.com/mmd419350-pixel/RAFSAN-X-3.0) · [Issues](https://github.com/mmd419350-pixel/RAFSAN-X-3.0/issues) · [Actions](https://github.com/mmd419350-pixel/RAFSAN-X-3.0/actions)
 
 </div>
 
 ---
 
-## 🧩 SYSTEM OVERVIEW
+## 🧬 SYSTEM OVERVIEW
 
-RAFSAN-X 3.0 is a modular WhatsApp automation project. Commands are registered from separate command packs and the WhatsApp `.menu` is generated from the actual runtime registry.
+RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live menu from the loaded modules, so the menu reflects registered commands instead of a manually typed list.
 
 > [!IMPORTANT]
-> **145 primary commands** are currently registered in the source command packs (aliases are shortcuts and are not counted separately). The live `.menu` is the final authority after the bot starts successfully. Features requiring external services are not described as active until their integrations are added and tested.
+> **195 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
 
-## 📊 COMMAND DASHBOARD
+## ⚡ COMMAND MATRIX
 
-| Command pack | Registered commands |
+| Module | Primary commands |
 |:--|--:|
-| Core / owner / group settings | 19 |
-| General utilities and mini-games | 11 |
-| Group actions, stickers and music | 13 |
-| Extended text, math, date and hash tools | 37 |
-| Safe utility and fun pack | 21 |
-| Bunny-XMD inspired group, tools and fun pack | 24 |
-| Uncommon group, media, fun and utility pack | 20 |
-| **TOTAL** | **145** |
+| Core, owner and group settings | 19 |
+| Utility and mini-games | 11 |
+| Group actions, stickers and YouTube audio | 13 |
+| Extended text, maths, date and hash tools | 37 |
+| Safe tools and fun | 21 |
+| Group, tools and fun pack | 24 |
+| Uncommon group, media and utility pack | 20 |
+| Mega group, GitHub, media, text and fun pack | 50 |
+| **TOTAL** | **195** |
 
-### 🧰 What has been added
+### 🛡️ Group protection and administration
 
-**Extended pack — 37 commands**
+**Group status / moderation**
+- `.groupstatus` — inspect protection switches and slowmode.
+- `.grouphealth`, `.groupaudit`, `.groupinfo` — group health and metadata summaries.
+- `.groupmembers`, `.groupadmins`, `.admins`, `.adminlist` — member and admin directories.
+- `.kick`, `.promote`, `.demote` — moderate one selected member.
+- `.kickall CONFIRM` — bot-owner-only removal of non-admin members, with confirmation.
+- `.kickadmins REMOVE ADMINS` — bot-owner-only admin removal; the bot must have creator-level WhatsApp permissions.
+- `.warn`, `.warnings`, `.unwarn`, `.resetwarn` — group warning records.
+- `.delete` / `.del` — delete one replied group message when the bot has admin permission.
+- `.lock`, `.unlock`, `.mute`, `.unmute`, `.open`, `.close` — group message permissions.
+- `.slowmode 10` / `.slowmode off` — per-member message cooldown.
+- `.groupnote`, `.setgroupnote`, `.groupbackup`, `.setrules`, `.rules` — group notes and text settings.
 
-`alive`, `echo`, `perf`, `charcount`, `counttext`, `alternating`, `anagram`, `average`, `median`, `binary`, `decimal`, `hexadecimal`, `octal`, `factorial`, `fibonacci`, `gcd`, `lcm`, `primecheck`, `palindrome`, `randomnumber`, `reverseword`, `sentencecase`, `titlecase`, `smallcaps`, `timestamp`, `today`, `tomorrow`, `yesterday`, `month`, `year`, `uuidgen`, `base64`, `urlencode2`, `urldecode`, `md5`, `sha1`, `sha256`.
+**Protection switches**
+- `.antilink on/off` — remove supported WhatsApp invite and wa.me links from non-admin messages.
+- `.antispam on/off` and `.antiflood on/off` — basic in-memory rate limiting.
+- `.antimedia on/off` — remove media messages from non-admin members.
+- `.antiforward on/off` — remove messages carrying a forwarding score.
+- `.antimention on/off` — remove messages containing more than five mentions.
+- `.welcome on/off`, `.goodbye on/off`, `.setwelcome`, `.setgoodbye` — join/leave messages.
 
-**Safe pack — 21 commands**
+> [!WARNING]
+> Bulk moderation can seriously disrupt a group. Use `.kickall` and `.kickadmins` only when you are the authorized group owner and have checked the target list. WhatsApp may reject removals based on its own role hierarchy.
 
-`linecount`, `textwords`, `dedupe`, `sorttext`, `shuffletext`, `jsonpretty`, `jsonmin`, `morse`, `unmorse`, `percentage`, `discount`, `roman`, `distance`, `units`, `8ball`, `joke`, `fact`, `goodnight`, `quote2`, `why`, `teddy`.
+### 🧰 GitHub archive tools
 
-**Bunny-inspired pack — 24 commands**
+| Command | Usage | Result |
+|:--|:--|:--|
+| `.gitclone1` | `.gitclone1 owner/repository` | Download the public repository's default-branch ZIP |
+| `.gitclone2` | `.gitclone2 owner/repository branch` | Download a selected public branch ZIP |
+| `.gitclone3` | `.gitclone3 https://github.com/owner/repository` | Download from a GitHub repository URL |
 
-`activity`, `admincount`, `membercount`, `groupowner`, `myrole`, `announce`, `open`, `close`, `tagall`, `rules`, `setrules`, `calc`, `circle`, `url`, `compliment`, `roastme`, `truth`, `dare`, `wouldyou`, `uptime`, `version`, `botinfo`, `setwelcome`, `setgoodbye`.
+- Only public repositories are supported.
+- Archive downloads are limited to **12 MB** by this bot command.
+- These commands download source archives; they do not execute, install, or deploy code.
+- Review downloaded code before running it. A GitHub repository is not automatically trustworthy.
 
-### ⚙️ Main existing command groups
+### 🎨 Media tools
 
-- **Core:** `.menu`, `.ping`, `.owner`, `.about`, `.runtime`, `.prefix`, `.setprefix`, `.mode`, `.autoreply`, `.setautoreply`.
-- **Group:** `.groupinfo`, `.admins`, `.antilink`, `.antispam`, `.welcome`, `.goodbye`, `.groupstatus`, `.kick`, `.promote`, `.demote`, `.groupname`, `.groupdesc`, `.grouplink`, `.revokelink`, `.mute`, `.unmute`, `.tagadmins`.
-- **Media:** `.sticker`, `.toimg`, `.play`.
-- **General / games / quotes:** `.time`, `.date`, `.coinflip`, `.dice`, `.quote`, `.riddle`, `.answer`, `.bestfriend`, `.bot`.
-- **Aliases:** shortcuts such as `.help`, `.commands`, `.p`, `.flip`, `.link`, `.admin`, `.s`, `.img`, `.song`, `.ytaudio`.
+- `.sticker` — create a sticker from a replied image.
+- `.toimg` — convert a replied static sticker to PNG.
+- `.mediainfo`, `.fileinfo`, `.imageinfo`, `.audioinfo`, `.videoinfo`, `.stickerinfo` — inspect available metadata from replied media.
+- `.play` / `.song` — search YouTube and attempt to send audio; availability depends on the upstream provider.
 
+### 🧠 Text, conversion and network tools
 
-### 🧬 Uncommon feature pack — 20 commands
+- Text: `.textstats`, `.readingtime`, `.slug`, `.initials`, `.randomcase`, `.rot13`, `.caesar`, `.binarytext`, `.unbinary`, `.wordfrequency`.
+- Conversion: `.temperature`, `.kmconvert`, `.kgconvert`, `.percentage`, `.discount`, `.units`, `.roman`.
+- Data: `.jsoncheck`, `.jsonpretty`, `.jsonmin`, `.base64`, `.urlencode2`, `.urldecode`, `.md5`, `.sha1`, `.sha256`, `.uuidgen`.
+- Network: `.domaincheck` checks public IPv4 DNS records for a domain.
+- Fun: `.ship`, `.match`, `.fliptext`, `.mock`, `.clap`, `.shrug`, `.tableflip`, `.randomemoji`, `.fortune`, `.yesno`.
 
-`grouphealth`, `antiflood`, `groupnote`, `setgroupnote`, `poll`, `choose`, `team`, `decision`, `textborder`, `emojimix`, `hexcolor`, `passwordgen`, `wordoftheday`, `groupwelcome`, `groupgoodbye`, `adminlist`, `mediainfo`, `quoteformat`, `serverstatus`, `mysettings`.
+### 📚 Existing command packs
 
-- **Group protection:** `.antiflood on/off` now has an incoming-message rate check in the WhatsApp handler; `.grouphealth` summarizes member/admin counts and protection settings.
-- **Group collaboration:** `.poll question | option 1 | option 2`, saved group notes, welcome/goodbye previews, admin directory.
-- **Uncommon tools:** random team split, choice helper, Unicode text frame, color-code to RGB, locally generated password string and vocabulary drop.
-- **Media inspection:** `.mediainfo` reads basic metadata from a replied media message; it does not download or expose private media.
+**Core / owner / group:** `.menu`, `.ping`, `.owner`, `.about`, `.runtime`, `.prefix`, `.setprefix`, `.groupinfo`, `.admins`, `.antilink`, `.antispam`, `.welcome`, `.goodbye`, `.groupstatus`, `.autoreply`, `.setautoreply`, `.mode`, `.bot`, `.bestfriend`.
 
-## ✨ FEATURES
+**Utility:** `.time`, `.date`, `.coinflip`, `.dice`, `.quote`, `.riddle`, `.answer`, `.reverse`, `.uppercase`, `.lowercase`, `.wordcount`.
 
-- WhatsApp pairing-code connection flow and readable terminal status messages.
-- Local session credential persistence in `.auth/`.
-- Automatic reconnect handling and connection-state logs.
-- Dynamic command registry, aliases and generated command menu.
-- Owner-controlled bot mode, prefix and auto-reply settings.
-- Group metadata, member/admin counts, role display and saved group rules.
-- Permission-checked group moderation and group settings.
-- Text processing, number conversion, date/time, JSON, Morse, hashing and calculation tools.
-- Sticker creation from a replied image and static sticker-to-PNG conversion.
-- YouTube search/audio command (availability depends on the upstream provider).
+**Advanced group/media:** `.kick`, `.promote`, `.demote`, `.groupname`, `.groupdesc`, `.grouplink`, `.revokelink`, `.mute`, `.unmute`, `.tagadmins`, `.sticker`, `.toimg`, `.play`.
+
+**Extended pack (37):** `.alive`, `.echo`, `.perf`, `.charcount`, `.counttext`, `.alternating`, `.anagram`, `.average`, `.median`, `.binary`, `.decimal`, `.hexadecimal`, `.octal`, `.factorial`, `.fibonacci`, `.gcd`, `.lcm`, `.primecheck`, `.palindrome`, `.randomnumber`, `.reverseword`, `.sentencecase`, `.titlecase`, `.smallcaps`, `.timestamp`, `.today`, `.tomorrow`, `.yesterday`, `.month`, `.year`, `.uuidgen`, `.base64`, `.urlencode2`, `.urldecode`, `.md5`, `.sha1`, `.sha256`.
+
+**Safe pack (21):** `.linecount`, `.textwords`, `.dedupe`, `.sorttext`, `.shuffletext`, `.jsonpretty`, `.jsonmin`, `.morse`, `.unmorse`, `.percentage`, `.discount`, `.roman`, `.distance`, `.units`, `.8ball`, `.joke`, `.fact`, `.goodnight`, `.quote2`, `.why`, `.teddy`.
+
+**Bunny-inspired pack (24):** `.activity`, `.admincount`, `.membercount`, `.groupowner`, `.myrole`, `.announce`, `.open`, `.close`, `.tagall`, `.rules`, `.setrules`, `.calc`, `.circle`, `.url`, `.compliment`, `.roastme`, `.truth`, `.dare`, `.wouldyou`, `.uptime`, `.version`, `.botinfo`, `.setwelcome`, `.setgoodbye`.
+
+**Feature pack (20):** `.grouphealth`, `.antiflood`, `.groupnote`, `.setgroupnote`, `.poll`, `.choose`, `.team`, `.decision`, `.textborder`, `.emojimix`, `.hexcolor`, `.passwordgen`, `.wordoftheday`, `.groupwelcome`, `.groupgoodbye`, `.adminlist`, `.mediainfo`, `.quoteformat`, `.serverstatus`, `.mysettings`.
+
+## ✨ FEATURE MAP
+
+- **Dynamic command registry:** command packs are imported from `src/commands/core.js`; `.menu` is generated from the registry.
+- **Pairing and sessions:** Baileys pairing-code flow and local credentials in `.auth/`.
+- **Reconnect:** connection-state handler retries after non-logout disconnects.
+- **Group moderation:** selected-member actions use group-role and bot-role checks.
+- **Local persistence:** bot settings and group settings are stored in JSON files under `data/`.
+- **GitHub archives:** public source ZIP downloads only; no remote code execution.
+- **No fabricated integrations:** AI providers, social-media downloaders, status scraping, private-account access and View Once bypass are not claimed as features.
 
 ## 🚀 INSTALLATION
 
@@ -109,39 +151,40 @@ npm install
 cp .env.example .env
 ```
 
-Edit `.env`, then start:
+Edit `.env`, then run:
 
 ```bash
+npm run check
+npm test
 npm start
 ```
 
-### WhatsApp pairing
-1. Start the bot and wait for the pairing code in the terminal.
-2. Open WhatsApp on your phone.
-3. Go to **Linked Devices → Link a Device**.
-4. Select **Link with phone number instead**.
-5. Enter the code shown in your own terminal.
+### Pair WhatsApp
+1. Start the bot and wait for the pairing code in your own terminal.
+2. Open WhatsApp → **Linked Devices**.
+3. Choose **Link a Device** → **Link with phone number instead**.
+4. Enter the code shown by your own bot process.
 
-The session is saved locally in `.auth/` and reused on later starts. Keep that folder private.
+Keep the pairing code private. The session is stored in `.auth/`; do not upload or share it.
 
 ## 🔧 CONFIGURATION
 
 | Variable | Purpose | Default |
-|---|---|---|
+|:--|:--|:--|
 | `BOT_NAME` | Bot display name | `RAFSAN-X 3.0` |
 | `PREFIX` | Command prefix | `.` |
 | `OWNER_NAME` | Owner label | `RAFSAN X` |
 | `ADMIN_NAME` | Admin label | `NOT SET` |
-| `OWNER_NUMBER` | Owner number (country code + digits) | Empty |
+| `OWNER_NUMBER` | Owner number with country code | Empty |
 | `TIMEZONE` | Time zone | `Asia/Dhaka` |
 | `LANGUAGE` | Menu language setting | `en` |
 | `BOT_MODE` | `private` or `public` | `private` |
 | `MENU_MEDIA` | `image`, `video` or `text` | `image` |
 | `MENU_IMAGE_URL` | Menu image URL | Repository artwork |
-| `MENU_VIDEO_URL` | Direct MP4 URL for video mode | Empty |
+| `MENU_VIDEO_URL` | Direct MP4 URL | Empty |
 | `LOG_LEVEL` | Pino log level | `silent` |
 
-For a Bangladesh owner number, use country code `880` and omit the first local zero. Enter digits only—no plus sign or spaces.
+For a Bangladesh owner number, use country code `880` and omit the first local zero. Enter digits only.
 
 ## 🧪 PROJECT CHECKS
 
@@ -151,33 +194,37 @@ npm test
 npm run menu
 ```
 
-A successful local check or GitHub Actions run does not replace a real WhatsApp pairing and command-by-command test.
+GitHub Actions results are shown in the [Actions tab](https://github.com/mmd419350-pixel/RAFSAN-X-3.0/actions). A syntax check does not replace live WhatsApp testing.
 
-## 🖥️ HOSTING NOTES
-
-The project can run on a Node.js hosting panel that supports persistent storage and long-running processes.
+## 🖥️ HOSTING
 
 - Startup command: `npm start`
 - Use Node.js 22 LTS where available.
-- Keep `.auth/` persistent between restarts.
-- Do not run multiple instances against the same session directory.
+- Keep `.auth/` and `data/` persistent between restarts.
+- Do not run multiple bot instances against the same session folder.
+- Keep `.env`, pairing codes and credentials out of Git.
 
-## 🔐 SECURITY & PRIVACY
+## 🔐 SECURITY / PRIVACY
 
-- Never commit `.env`, `.auth/`, pairing codes, API keys or personal phone numbers.
-- A pairing code is a temporary authentication secret. Enter it only in the official WhatsApp Linked Devices flow.
-- Only connect accounts you own or have permission to manage.
-- Group moderation commands should be used by authorized admins and in line with group rules.
-- This project does not implement hidden tracking, private-account snooping or View Once bypass.
-- Respect third-party service terms and copyright rules.
+- Never commit `.env`, `.auth/`, pairing codes, API keys or private phone numbers.
+- Only link accounts you own or have permission to manage.
+- Use moderation commands only when authorized by the group.
+- Downloaded GitHub archives are untrusted source code; inspect before running.
+- This bot does not provide hidden tracking, private-account snooping, status scraping or View Once bypass.
+- Respect platform terms, group rules and third-party copyright.
 
-## ⚠️ CURRENT LIMITATIONS
+## ⚠️ KNOWN LIMITATIONS
 
-The example inspiration menus contain many features that are **not yet integrated** in this repository. In particular, AI chat/image-generation providers, social-media downloaders, external upload hosts and several advanced integrations are not currently advertised as working commands. They must be implemented with legitimate APIs and tested before being added to the live menu.
+- WhatsApp does not provide this bot with a separate group Story/Status feed. `.groupstorystatus` explains that limitation; it does not delete a nonexistent group story.
+- Anti-spam and anti-flood are basic in-memory rate checks; cooldown history resets when the process restarts.
+- Anti-forward depends on forwarding metadata being present in the message payload.
+- Media moderation needs the bot to be a group admin and may not cover every message type.
+- GitHub archive commands only download public repository ZIP files and have a 12 MB cap.
+- YouTube audio retrieval may fail due to upstream changes, network restrictions or provider availability.
+- Baileys compatibility can change when WhatsApp updates its web protocol.
+- Live WhatsApp pairing and every group command still require real-device testing.
 
-YouTube audio retrieval may fail because of upstream changes, network restrictions or regional availability. Anti-spam is a basic rate limiter, not a complete security system. Baileys compatibility may change when WhatsApp updates its web protocol.
-
-## 📁 REPOSITORY STRUCTURE
+## 📁 SYSTEM MAP
 
 ```text
 src/
@@ -185,18 +232,22 @@ src/
  │   ├─ core.js
  │   ├─ utility.js
  │   ├─ advanced.js
+ │   ├─ bunny-pack.js
  │   ├─ extended-pack.js
  │   ├─ safe-pack.js
- │   ├─ bunny-pack.js
+ │   ├─ feature-pack.js
+ │   ├─ mega-pack.js
  │   └─ registry.js
  ├─ menu/
+ │   └─ renderer.js
  ├─ whatsapp/
+ │   └─ connection.js
  ├─ store/
+ │   └─ json-store.js
  └─ index.js
 assets/
 .github/workflows/
 README.md
-package.json
 ```
 
 ---
@@ -205,10 +256,10 @@ package.json
 
 ### ⚡ RAFSAN-X 3.0 // END OF TRANSMISSION
 
-**FAST • STABLE • MODULAR**
+**BUILT TO BE MODULAR • BUILT TO BE REVIEWED**
 
-Repository: [mmd419350-pixel/RAFSAN-X-3.0](https://github.com/mmd419350-pixel/RAFSAN-X-3.0)
+[OPEN REPOSITORY](https://github.com/mmd419350-pixel/RAFSAN-X-3.0)
 
-<sub>Built for personal and authorized use.</sub>
+<sub>Personal and authorized use only.</sub>
 
 </div>

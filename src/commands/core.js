@@ -107,3 +107,5 @@ command("mode", "OWNER", "Show or change bot mode", async (ctx) => {
 });
 command("bot", "QUOTES", "Show a short Islamic reminder", async (ctx) => reply(ctx, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nBe honest, be kind, and keep patience. Every good deed matters."));
 command("bestfriend", "FUN", "Show a friendly message", async (ctx) => reply(ctx, "🤝 A good friend supports you, respects you, and helps you grow."));
+
+import "./utility.js";

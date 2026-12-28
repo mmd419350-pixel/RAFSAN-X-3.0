@@ -170,3 +170,5 @@ import "./media-pack.js";
 import "./gaaju-inspired-pack.js";
 
 import "./gaaju-games-pack.js";
+
+import "./gaaju-utility-pack.js";

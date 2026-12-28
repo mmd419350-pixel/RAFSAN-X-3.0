@@ -274,3 +274,16 @@ README.md
 <sub>Personal and authorized use only.</sub>
 
 </div>
+
+### Bot access modes
+
+Owner-only command: `.mode` (aliases: `.botmode`, `.setmode`). Run it without an argument to view the current mode.
+
+- `.mode public` — commands available in groups and DMs.
+- `.mode groups` — commands available in group chats only.
+- `.mode dms` — commands available in private chats only.
+- `.mode admins` — only group admins and the bot owner can run commands.
+- `.mode private` / `.mode silent` — only the bot owner can run commands.
+- `.mode default` — reset to public mode.
+
+The owner can always use commands in every mode. The selected mode is saved in the bot data store and survives restarts.

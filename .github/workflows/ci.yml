@@ -24,3 +24,7 @@ jobs:
         run: npm test
       - name: Verify live command menu
         run: npm run menu
+      - name: Summarize dependency advisories
+        run: |
+          npm audit --json > audit-report.json || true
+          node -e "const a=require('./audit-report.json'); console.log('Audit summary:', JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + v.severity + ', direct=' + v.isDirect + ', fixAvailable=' + JSON.stringify(v.fixAvailable));"

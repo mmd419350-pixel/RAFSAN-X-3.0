@@ -17,6 +17,7 @@ function command(name, category, description, execute, extra = {}) {
 
 command("menu", "MENU", "Show all available commands", async (ctx) => {
   const groups = new Map();
+  const prefix = ctx.store.get("prefix", config.prefix);
   for (const item of listCommands()) {
     if (!groups.has(item.category)) groups.set(item.category, []);
     groups.get(item.category).push(item);
@@ -25,13 +26,13 @@ command("menu", "MENU", "Show all available commands", async (ctx) => {
     "╭━━〔 ⚡ RAFSAN-X 3.0 ⚡ 〕━━╮",
     `┃ 👑 Owner : ${config.ownerName}`,
     `┃ 🛡️ Admin : ${config.adminName}`,
-    `┃ 🔧 Prefix: ${config.prefix}`,
+    `┃ 🔧 Prefix: ${prefix}`,
     `┃ 📦 Commands: ${listCommands().length}`,
     "┣━━━━━━━━━━━━━━━━━━━━━━━┫"
   ];
   for (const [category, items] of groups) {
     lines.push(`┃ ✦ ${category}`);
-    for (const item of items) lines.push(`┃   • ${config.prefix}${item.name} — ${item.description}`);
+    for (const item of items) lines.push(`┃   • ${prefix}${item.name} — ${item.description}`);
     lines.push("┣━━━━━━━━━━━━━━━━━━━━━━━┫");
   }
   lines.push("┃ FAST • STABLE • MODULAR", "╰━━━━━━━━━━━━━━━━━━━━━━━╯");
@@ -46,13 +47,13 @@ command("runtime", "INFO", "Show uptime and system information", async (ctx) => 
   const uptime = [Math.floor(seconds / 86400), Math.floor((seconds % 86400) / 3600), Math.floor((seconds % 3600) / 60), seconds % 60];
   return reply(ctx, `⏱️ Uptime: ${uptime[0]}d ${uptime[1]}h ${uptime[2]}m ${uptime[3]}s\n🖥️ Platform: ${os.platform()}\n🟢 Node: ${process.version}`);
 });
-command("prefix", "GENERAL", "Show command prefix", async (ctx) => reply(ctx, `Current prefix: ${config.prefix}`));
+command("prefix", "GENERAL", "Show command prefix", async (ctx) => reply(ctx, `Current prefix: ${ctx.store.get("prefix", config.prefix)}`));
 command("setprefix", "OWNER", "Change command prefix (owner only)", async (ctx) => {
   if (!isOwner(ctx)) return reply(ctx, "⛔ Owner only.");
   const next = text(ctx.args[0]);
   if (!next || next.length > 3 || /\s/.test(next)) return reply(ctx, "Usage: .setprefix <1-3 characters>");
   await ctx.store.set("prefix", next);
-  return reply(ctx, `✅ Prefix updated to: ${next}\nRestart the bot to apply it everywhere.`);
+  return reply(ctx, `✅ Prefix updated to: ${next}`);
 });
 command("groupinfo", "GROUP", "Show current group information", async (ctx) => {
   if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
@@ -63,33 +64,25 @@ command("groupinfo", "GROUP", "Show current group information", async (ctx) => {
 command("admins", "GROUP", "List group admins", async (ctx) => {
   if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
   const meta = await ctx.sock.groupMetadata(ctx.chat);
-  const admins = meta.participants.filter((p) => p.admin).map((p) => "• @" + p.id.split("@")[0]);
-  return ctx.sock.sendMessage(ctx.chat, { text: "🛡️ Group admins\n" + (admins.join("\n") || "No admins found."), mentions: meta.participants.filter((p) => p.admin).map((p) => p.id) }, { quoted: ctx.message });
+  const participants = meta.participants.filter((p) => p.admin);
+  const admins = participants.map((p) => "• @" + p.id.split("@")[0]);
+  return ctx.sock.sendMessage(ctx.chat, { text: "🛡️ Group admins\n" + (admins.join("\n") || "No admins found."), mentions: participants.map((p) => p.id) }, { quoted: ctx.message });
 });
-command("antispam", "GROUP", "View or toggle basic anti-spam setting", async (ctx) => {
+for (const [name, label] of [["antilink", "Anti-link"], ["antispam", "Anti-spam"], ["welcome", "Welcome"], ["goodbye", "Goodbye"]]) {
+  command(name, "GROUP", `View or toggle ${label.toLowerCase()} protection`, async (ctx) => {
+    if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
+    if (!isGroupAdmin(ctx)) return reply(ctx, "⛔ Group admins only.");
+    const choice = text(ctx.args[0]).toLowerCase();
+    const current = Boolean(ctx.groupSettings[name]);
+    if (!["on", "off"].includes(choice)) return reply(ctx, `${label}: ${current ? "ON" : "OFF"}. Use .${name} on/off`);
+    await ctx.saveGroupSetting(name, choice === "on");
+    return reply(ctx, `✅ ${label}: ${choice.toUpperCase()}.`);
+  });
+}
+command("groupstatus", "GROUP", "Show group feature settings", async (ctx) => {
   if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
-  if (!isGroupAdmin(ctx)) return reply(ctx, "⛔ Group admins only.");
-  const current = Boolean(ctx.groupSettings.antispam);
-  const choice = text(ctx.args[0]).toLowerCase();
-  if (!["on", "off"].includes(choice)) return reply(ctx, `Anti-spam is ${current ? "ON" : "OFF"}. Use .antispam on/off`);
-  await ctx.saveGroupSetting("antispam", choice === "on");
-  return reply(ctx, `✅ Anti-spam setting: ${choice.toUpperCase()}. (Message filtering handler will be enabled in the moderation module.)`);
-});
-command("welcome", "GROUP", "View or toggle welcome messages", async (ctx) => {
-  if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
-  if (!isGroupAdmin(ctx)) return reply(ctx, "⛔ Group admins only.");
-  const choice = text(ctx.args[0]).toLowerCase();
-  if (!["on", "off"].includes(choice)) return reply(ctx, `Welcome is ${ctx.groupSettings.welcome ? "ON" : "OFF"}. Use .welcome on/off`);
-  await ctx.saveGroupSetting("welcome", choice === "on");
-  return reply(ctx, `✅ Welcome setting: ${choice.toUpperCase()}.`);
-});
-command("goodbye", "GROUP", "View or toggle goodbye messages", async (ctx) => {
-  if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
-  if (!isGroupAdmin(ctx)) return reply(ctx, "⛔ Group admins only.");
-  const choice = text(ctx.args[0]).toLowerCase();
-  if (!["on", "off"].includes(choice)) return reply(ctx, `Goodbye is ${ctx.groupSettings.goodbye ? "ON" : "OFF"}. Use .goodbye on/off`);
-  await ctx.saveGroupSetting("goodbye", choice === "on");
-  return reply(ctx, `✅ Goodbye setting: ${choice.toUpperCase()}.`);
+  const s = ctx.groupSettings;
+  return reply(ctx, `⚙️ Group settings\nAnti-link: ${s.antilink ? "ON" : "OFF"}\nAnti-spam: ${s.antispam ? "ON" : "OFF"}\nWelcome: ${s.welcome ? "ON" : "OFF"}\nGoodbye: ${s.goodbye ? "ON" : "OFF"}`);
 });
 command("autoreply", "GENERAL", "Toggle simple automatic reply", async (ctx) => {
   if (!isOwner(ctx)) return reply(ctx, "⛔ Owner only.");
@@ -112,8 +105,5 @@ command("mode", "OWNER", "Show or change bot mode", async (ctx) => {
   await ctx.store.set("mode", choice);
   return reply(ctx, `✅ Bot mode set to ${choice}.`);
 });
-command("groupstatus", "GROUP", "Show group feature settings", async (ctx) => {
-  if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
-  const s = ctx.groupSettings;
-  return reply(ctx, `⚙️ Group settings\nAnti-spam: ${s.antispam ? "ON" : "OFF"}\nWelcome: ${s.welcome ? "ON" : "OFF"}\nGoodbye: ${s.goodbye ? "ON" : "OFF"}`);
-});
+command("bot", "QUOTES", "Show a short Islamic reminder", async (ctx) => reply(ctx, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nBe honest, be kind, and keep patience. Every good deed matters."));
+command("bestfriend", "FUN", "Show a friendly message", async (ctx) => reply(ctx, "🤝 A good friend supports you, respects you, and helps you grow."));

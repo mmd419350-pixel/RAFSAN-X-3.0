@@ -110,13 +110,43 @@ command("setautoreply", "OWNER", "Set automatic reply text", async (ctx) => {
   await ctx.store.set("autoreplyText", value);
   return reply(ctx, "✅ Auto-reply text saved.");
 });
-command("mode", "OWNER", "Show or change bot mode", async (ctx) => {
+command("mode", "OWNER", "View or change bot access mode", async (ctx) => {
   if (!isOwner(ctx)) return reply(ctx, "⛔ Owner only.");
+  const modes = {
+    public: { title: "🌍 PUBLIC", detail: "সবাই গ্রুপ ও ব্যক্তিগত চ্যাটে কমান্ড ব্যবহার করতে পারবে।" },
+    groups: { title: "👥 GROUPS", detail: "শুধু গ্রুপ চ্যাটে কমান্ড চলবে। Owner সবসময় bypass করতে পারবে।" },
+    dms: { title: "💬 DMS", detail: "শুধু ব্যক্তিগত চ্যাটে কমান্ড চলবে। Owner bypass করতে পারবে।" },
+    admins: { title: "🛡️ ADMINS", detail: "শুধু গ্রুপের অ্যাডমিন এবং Owner কমান্ড ব্যবহার করতে পারবে।" },
+    private: { title: "🔒 PRIVATE", detail: "শুধু Owner কমান্ড ব্যবহার করতে পারবে।" },
+    silent: { title: "🔇 SILENT", detail: "শুধু Owner কমান্ড ব্যবহার করতে পারবে।" },
+    default: { title: "📝 DEFAULT", detail: "Public mode এবং স্বাভাবিক command access চালু হবে।" }
+  };
+  const current = String(ctx.store.get("mode", config.mode) || "private").toLowerCase();
   const choice = text(ctx.args[0]).toLowerCase();
-  if (!["public", "private"].includes(choice)) return reply(ctx, `Current mode: ${ctx.store.get("mode", config.mode)}. Use .mode public/private`);
-  await ctx.store.set("mode", choice);
-  return reply(ctx, `✅ Bot mode set to ${choice}.`);
-});
+  if (!choice || choice === "status" || choice === "help") {
+    const active = modes[current] || modes.private;
+    return reply(ctx,
+      "╭━━〔 RAFSAN-X BOT MODE 〕━━╮\n" +
+      "📍 Current: " + active.title + "\n" +
+      active.detail + "\n\n" +
+      "Available modes:\n" +
+      "🌍 .mode public\n" +
+      "👥 .mode groups\n" +
+      "💬 .mode dms\n" +
+      "🛡️ .mode admins\n" +
+      "🔒 .mode private\n" +
+      "🔇 .mode silent\n" +
+      "📝 .mode default\n" +
+      "╰━━━━━━━━━━━━━━━━━━━━━━╯"
+    );
+  }
+  if (!Object.hasOwn(modes, choice)) {
+    return reply(ctx, "❌ Unknown mode. Use .mode to view the available modes.");
+  }
+  const next = choice === "default" ? "public" : choice === "silent" ? "private" : choice;
+  await ctx.store.set("mode", next);
+  return reply(ctx, "✅ BOT MODE UPDATED\n\n" + modes[choice].title + "\n" + modes[choice].detail + "\n\nCurrent mode saved permanently.");
+}, { aliases: ["botmode", "setmode"] });
 command("bot", "QUOTES", "Show a short Islamic reminder", async (ctx) => reply(ctx, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nBe honest, be kind, and keep patience. Every good deed matters."));
 command("bestfriend", "FUN", "Show a friendly message", async (ctx) => reply(ctx, "🤝 A good friend supports you, respects you, and helps you grow."));
 

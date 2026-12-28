@@ -184,6 +184,7 @@ add("weather", "UTILITY", "Show current weather for a city", async (ctx) => {
 });
 
 add("addnote", "NOTES", "Save a private note for your WhatsApp sender number", async (ctx) => {
+  if (ctx.isGroup) return send(ctx, "🔒 For privacy, use note commands in a private chat.");
   const value = arg(ctx);
   if (!value || value.length > 500) return send(ctx, "Usage: .addnote <note, max 500 characters>");
   const key = "notes:" + ctx.sender;
@@ -195,12 +196,14 @@ add("addnote", "NOTES", "Save a private note for your WhatsApp sender number", a
 });
 
 add("getnotes", "NOTES", "List your saved private notes", async (ctx) => {
+  if (ctx.isGroup) return send(ctx, "🔒 For privacy, use note commands in a private chat.");
   const notes = ctx.store.get("notes:" + ctx.sender, []);
   if (!Array.isArray(notes) || !notes.length) return send(ctx, "You have no saved notes. Use .addnote <text>");
   return send(ctx, "🗒️ YOUR NOTES\n" + notes.map((n, i) => (i + 1) + ". " + n.text).join("\n"));
 }, ["notes"]);
 
 add("delnote", "NOTES", "Delete one of your saved notes by number", async (ctx) => {
+  if (ctx.isGroup) return send(ctx, "🔒 For privacy, use note commands in a private chat.");
   const index = Number(arg(ctx));
   const key = "notes:" + ctx.sender;
   const notes = ctx.store.get(key, []);
@@ -211,6 +214,7 @@ add("delnote", "NOTES", "Delete one of your saved notes by number", async (ctx) 
 });
 
 add("delallnotes", "NOTES", "Delete all your saved notes", async (ctx) => {
+  if (ctx.isGroup) return send(ctx, "🔒 For privacy, use note commands in a private chat.");
   await ctx.store.set("notes:" + ctx.sender, []);
   return send(ctx, "🗑️ All your notes were deleted.");
 });

@@ -167,12 +167,17 @@ export async function startWhatsApp() {
         console.log("╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯\n");
         console.log("⚠️ Keep this code private. Never share it with anyone.");
       } catch (error) {
-        console.error("❌ Pairing code request failed:", error.message);\n        console.error("Check OWNER_NUMBER (country code + number, digits only) and try again.");
+        console.error("❌ Pairing code request failed:", error.message);
+        console.error("Check OWNER_NUMBER (country code + number, digits only) and try again.");
       } finally {
         reconnecting = false;
       }
     }
-    if (connection === "connecting") console.log("🔄 WhatsApp connection is being established...");\n    if (connection === "open") {\n      console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");\n      console.log("💾 Session credentials are saved locally in .auth.");\n      console.log("🤖 Bot is ready. Send .menu to view commands.");\n    }
+    if (connection === "connecting") console.log("🔄 WhatsApp connection is being established...");
+    if (connection === "open") {\n      console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
+      console.log("💾 Session credentials are saved locally in .auth.");
+      console.log("🤖 Bot is ready. Send .menu to view commands.");
+    }
     if (connection === "close") {
       const status = lastDisconnect?.error?.output?.statusCode;
       if (status === DisconnectReason.loggedOut) {
@@ -183,7 +188,8 @@ export async function startWhatsApp() {
         reconnecting = true;
         setTimeout(() => {
           reconnecting = false;
-          console.log("🔁 Reconnecting to WhatsApp...");\n          startWhatsApp().catch((error) => console.error("❌ Reconnect failed:", error));
+          console.log("🔁 Reconnecting to WhatsApp...");
+          startWhatsApp().catch((error) => console.error("❌ Reconnect failed:", error));
         }, 2500);
       }
     }

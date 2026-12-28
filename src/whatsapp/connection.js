@@ -174,7 +174,8 @@ export async function startWhatsApp() {
       }
     }
     if (connection === "connecting") console.log("🔄 WhatsApp connection is being established...");
-    if (connection === "open") {\n      console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
+    if (connection === "open") {
+      console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
       console.log("💾 Session credentials are saved locally in .auth.");
       console.log("🤖 Bot is ready. Send .menu to view commands.");
     }

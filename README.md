@@ -6,11 +6,11 @@
 
 **A modular WhatsApp automation bot powered by Node.js + Baileys**
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
-[![Commands](https://img.shields.io/badge/COMMANDS-313-00E5FF?style=for-the-badge)](#-command-matrix)
+[![Commands](https://img.shields.io/badge/COMMANDS-LIVE-00E5FF?style=for-the-badge)](#-command-matrix)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
-[![Runtime](https://img.shields.io/badge/RUNTIME-NODE_20%2B-111111?style=for-the-badge)](#-installation)
+[![Runtime](https://img.shields.io/badge/RUNTIME-NODE_22%2B-111111?style=for-the-badge)](#-installation)
 
 ```text
 ╔════════════════════════════════════════════════════════════╗
@@ -18,7 +18,7 @@
 ╠════════════════════════════════════════════════════════════╣
 ║  CORE       :: WHATSAPP AUTOMATION / BAILEYS                ║
 ║  RELEASE    :: 3.0.0                                        ║
-║  COMMANDS   :: 313 PRIMARY COMMANDS                         ║
+║  COMMANDS   :: LIVE REGISTRY COUNT                         ║
 ║  PREFIX     :: .                                            ║
 ║  SECURITY   :: OWNER + GROUP ROLE CHECKS                    ║
 ║  MODULES    :: 8 COMMAND PACKS                              ║
@@ -50,7 +50,7 @@ The media client uses multiple endpoint variants, request timeouts, HTTPS-only m
 RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live menu from the loaded modules, so the menu reflects registered commands instead of a manually typed list.
 
 > [!IMPORTANT]
-> **313 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
+> The live command registry calculates the exact primary-command count at startup and in `.menu`. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
 
 ## ⚡ COMMAND MATRIX
 
@@ -64,7 +64,7 @@ RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live men
 | Group, tools and fun pack | 24 |
 | Uncommon group, media and utility pack | 20 |
 | Mega group, GitHub, media, text and fun pack | 50 |
-| **TOTAL** | **195** |
+| **TOTAL** | **Live count shown by `.menu`** |
 
 ### 🛡️ Group protection and administration
 
@@ -151,7 +151,7 @@ External search commands depend on their public upstream services and may be tem
 - `.addbadword`, `.delbadword`, `.listbadwords`, `.antibadword on/off` — group word filter.
 - `.antisticker`, `.antitag`, `.antidemote`, `.antipromote` — group protections (requires bot admin rights).
 - `.upponnas`, `.romanticstory`, `.darkromance` — short, non-explicit fictional story prompts.
-- 63 extra text, calculator, conversion and fun tools are listed in the live `.menu`.
+- Additional text, calculator, conversion and fun tools are listed in the live `.menu`.
 
 ### 🎨 Media tools
 
@@ -197,7 +197,7 @@ External search commands depend on their public upstream services and may be tem
 ## 🚀 INSTALLATION
 
 ### Requirements
-- Node.js 22 LTS or newer
+- Node.js 22.9+ (LTS recommended)
 - npm
 - A WhatsApp account you own or are authorized to link
 
@@ -234,7 +234,8 @@ Keep the pairing code private. The session is stored in `.auth/`; do not upload 
 | `PREFIX` | Command prefix | `.` |
 | `OWNER_NAME` | Owner label | `RAFSAN X` |
 | `ADMIN_NAME` | Admin label | `NOT SET` |
-| `OWNER_NUMBER` | Owner identity for owner-only commands | Empty |\n| `PAIRING_NUMBER` | Number to link with WhatsApp; blank reuses OWNER_NUMBER | Empty |
+| `OWNER_NUMBER` | Owner identity for owner-only commands | Empty |
+| `PAIRING_NUMBER` | Number to link with WhatsApp; blank reuses OWNER_NUMBER | Empty |
 | `TIMEZONE` | Time zone | `Asia/Dhaka` |
 | `LANGUAGE` | Menu language setting | `en` |
 | `BOT_MODE` | `private` or `public` | `private` |
@@ -258,7 +259,7 @@ GitHub Actions results are shown in the [Actions tab](https://github.com/mmd4193
 ## 🖥️ HOSTING
 
 - Startup command: `npm start`
-- Use Node.js 22 LTS where available.
+- Use Node.js 22.9+ (LTS recommended).
 - Keep `.auth/` and `data/` persistent between restarts.
 - Do not run multiple bot instances against the same session folder.
 - Keep `.env`, pairing codes and credentials out of Git.
@@ -335,3 +336,11 @@ Owner-only command: `.mode` (aliases: `.botmode`, `.setmode`). Run it without an
 - `.mode default` — reset to public mode.
 
 The owner can always use commands in every mode. The selected mode is saved in the bot data store and survives restarts.
+
+### 🔒 View Once command policy
+
+- `.vv` / `.viewonce` / `.vo` displays safe usage guidance only. It does not download, copy or repost View Once media. Ask the sender to resend the media normally if you need a copy.
+
+### 🧮 Calculator safety
+
+- `.calc` evaluates basic arithmetic using a restricted parser (`+`, `-`, `*`, `/`, `%`, parentheses). It does not use JavaScript `eval` or `Function`.

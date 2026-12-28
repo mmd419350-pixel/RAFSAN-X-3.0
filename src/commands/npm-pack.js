@@ -12,7 +12,7 @@ registerCommand({
       return send(ctx, "📦 Usage: .npm <package-name>\nExample: .npm express\nScoped example: .npm @whiskeysockets/baileys");
     }
     try {
-      const response = await fetch("https://registry.npmjs.org/" + encodeURIComponent(name).replace("%2F", "/"), {
+      const response = await fetch("https://registry.npmjs.org/" + encodeURIComponent(name), {
         headers: { accept: "application/json", "user-agent": "RAFSAN-X-3.0" },
         signal: AbortSignal.timeout(12000)
       });

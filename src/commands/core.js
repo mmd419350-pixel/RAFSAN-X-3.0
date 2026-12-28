@@ -36,7 +36,14 @@ command("menu", "MENU", "Show all available commands", async (ctx) => {
     lines.push("┣━━━━━━━━━━━━━━━━━━━━━━━┫");
   }
   lines.push("┃ FAST • STABLE • MODULAR", "╰━━━━━━━━━━━━━━━━━━━━━━━╯");
-  return reply(ctx, lines.join("\n"));
+  const menuText = lines.join("\n");
+  if (config.menuMedia === "video" && config.menuVideoUrl) {
+    return ctx.sock.sendMessage(ctx.chat, { video: { url: config.menuVideoUrl }, caption: menuText }, { quoted: ctx.message });
+  }
+  if (config.menuMedia !== "text" && config.menuImageUrl) {
+    return ctx.sock.sendMessage(ctx.chat, { image: { url: config.menuImageUrl }, caption: menuText }, { quoted: ctx.message });
+  }
+  return reply(ctx, menuText);
 }, { aliases: ["help", "commands"] });
 
 command("ping", "GENERAL", "Check bot response", async (ctx) => reply(ctx, "🏓 Pong! RAFSAN-X 3.0 is responding."), { aliases: ["p"] });

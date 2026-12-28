@@ -12,7 +12,7 @@ A modular Node.js WhatsApp bot foundation using the Baileys WhatsApp Web library
 - Group toggles for anti-link, basic anti-spam rate limiting, welcome, and goodbye messages.
 - JSON-backed local settings.
 
-The project is still under active development. AI, media download, music, sticker conversion, search, games, and advanced moderation modules are not yet implemented. They will only appear in the menu after their handlers are added and tested.
+The project is still under active development. Implemented modules include basic utilities and games, single-member group moderation, group settings, image-to-sticker and static-sticker-to-PNG conversion, and YouTube audio search/download via the `.play` command. YouTube playback depends on upstream availability and may occasionally be rate-limited. AI, social-platform downloaders, advanced search, upload hosting, and animated/video sticker conversion are not included yet.
 
 ## Requirements
 

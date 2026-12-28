@@ -28,3 +28,12 @@ test("menu count matches the registered handler count", () => {
   assert.match(menu, new RegExp(`Commands: ${getCommandCount()}`));
   assert.match(menu, /\.menu/);
 });
+
+
+test("advanced group, sticker and music commands are registered", async () => {
+  const { getCommand } = await import("../src/commands/registry.js");
+  await import("../src/commands/core.js");
+  for (const name of ["kick", "promote", "demote", "groupname", "groupdesc", "grouplink", "revokelink", "mute", "unmute", "tagadmins", "sticker", "toimg", "play", "song"]) {
+    assert.ok(getCommand(name), `missing command: ${name}`);
+  }
+});

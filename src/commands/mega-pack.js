@@ -40,7 +40,7 @@ add("kickall", "GROUP-ADMIN", "Remove non-admin members after owner confirmation
   if (arg(ctx) !== "CONFIRM") return send(ctx, "⚠️ সব non-admin সদস্যকে remove করবে। নিশ্চিত হলে লিখুন: .kickall CONFIRM");
   const meta = await ctx.sock.groupMetadata(ctx.chat);
   const bot = jidNum(ctx.sock.user?.id);
-  const targets = meta.participants.filter((p) => !p.admin && jidNum(p.id) !== bot).map((p) => p.id);
+  const targets = meta.participants.filter((p) => !p.admin && jidNum(p.id) !== bot && jidNum(p.id) !== ctx.sender).map((p) => p.id);
   if (!targets.length) return send(ctx, "কোনো non-admin member পাওয়া যায়নি।");
   let done = 0;
   for (let i = 0; i < targets.length; i += 10) {

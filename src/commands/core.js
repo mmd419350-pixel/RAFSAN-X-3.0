@@ -109,3 +109,4 @@ command("bot", "QUOTES", "Show a short Islamic reminder", async (ctx) => reply(c
 command("bestfriend", "FUN", "Show a friendly message", async (ctx) => reply(ctx, "🤝 A good friend supports you, respects you, and helps you grow."));
 
 import "./utility.js";
+import "./advanced.js";

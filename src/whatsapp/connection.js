@@ -33,8 +33,11 @@ function extractText(message) {
 }
 
 async function handleIncoming(sock, message) {
-  if (!message.message || message.key?.fromMe) return;
+  if (!message.message) return;
   const chat = message.key.remoteJid;
+  const ownJid = String(sock.user?.id || "").split(":")[0];
+  const isSelfChat = Boolean(chat && ownJid && chat === ownJid);
+  if (message.key?.fromMe && !isSelfChat) return;
   if (!chat || chat === "status@broadcast") return;
   const isGroup = chat.endsWith("@g.us");
   const senderJid = message.key.participant || chat;

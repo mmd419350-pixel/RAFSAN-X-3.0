@@ -139,8 +139,13 @@ async function handleIncoming(sock, message) {
       ctx.groupSettings = next;
     }
   };
-  const mode = globalStore.get("mode", config.mode);
-  if (mode === "private" && !owner) return;
+  const mode = String(globalStore.get("mode", config.mode) || "private").toLowerCase();
+  if (!owner) {
+    if (mode === "private" || mode === "silent") return;
+    if (mode === "groups" && !isGroup) return;
+    if (mode === "dms" && isGroup) return;
+    if (mode === "admins" && (!isGroup || !isAdmin)) return;
+  }
   try {
     await command.execute(ctx);
   } catch (error) {

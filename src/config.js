@@ -9,7 +9,9 @@ export const config = Object.freeze({
   timezone: process.env.TIMEZONE || "Asia/Dhaka",
   language: process.env.LANGUAGE || "en",
   mode: process.env.BOT_MODE || "private",
-  menuMedia: process.env.MENU_MEDIA || "text"
+  menuMedia: process.env.MENU_MEDIA || "image",
+  menuImageUrl: process.env.MENU_IMAGE_URL || "https://raw.githubusercontent.com/mmd419350-pixel/RAFSAN-X-3.0/main/assets/menu.svg",
+  menuVideoUrl: process.env.MENU_VIDEO_URL || ""
 });
 
 export function validateConfig() {

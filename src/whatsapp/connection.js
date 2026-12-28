@@ -155,7 +155,7 @@ export async function startWhatsApp() {
     const mentions = update.participants;
     const label = isJoin ? "Welcome" : "Goodbye";
     await sock.sendMessage(update.id, {
-      text: `👋 ${label} ${mentions.map((jid) => "@" + jidNumber(jid)).join(", ")}!`,
+      text: (globalStore.get((isJoin ? "welcomeText:" : "goodbyeText:") + update.id, "") || `👋 ${label} ${mentions.map((jid) => "@" + jidNumber(jid)).join(", ")}!`),
       mentions
     });
   });

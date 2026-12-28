@@ -11,7 +11,7 @@ export const config = Object.freeze({
   prefix: process.env.PREFIX || ".",
   ownerName: process.env.OWNER_NAME?.trim() || "RAFSAN X",
   adminName: process.env.ADMIN_NAME?.trim() || "NOT SET",
-  ownerNumber: numberOrEmpty(process.env.OWNER_NUMBER),
+  ownerNumber: numberOrEmpty(process.env.OWNER_NUMBER || process.env.PAIRING_NUMBER),
   pairingNumber: numberOrEmpty(process.env.PAIRING_NUMBER || process.env.OWNER_NUMBER),
   timezone: process.env.TIMEZONE || "Asia/Dhaka",
   language: process.env.LANGUAGE || "en",

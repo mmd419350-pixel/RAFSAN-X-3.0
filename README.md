@@ -8,7 +8,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
-[![Commands](https://img.shields.io/badge/COMMANDS-195-00E5FF?style=for-the-badge)](#-command-matrix)
+[![Commands](https://img.shields.io/badge/COMMANDS-282-00E5FF?style=for-the-badge)](#-command-matrix)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
 [![Runtime](https://img.shields.io/badge/RUNTIME-NODE_20%2B-111111?style=for-the-badge)](#-installation)
 
@@ -18,7 +18,7 @@
 ╠════════════════════════════════════════════════════════════╣
 ║  CORE       :: WHATSAPP AUTOMATION / BAILEYS                ║
 ║  RELEASE    :: 3.0.0                                        ║
-║  COMMANDS   :: 195 PRIMARY COMMANDS                         ║
+║  COMMANDS   :: 282 PRIMARY COMMANDS                         ║
 ║  PREFIX     :: .                                            ║
 ║  SECURITY   :: OWNER + GROUP ROLE CHECKS                    ║
 ║  MODULES    :: 8 COMMAND PACKS                              ║
@@ -39,7 +39,7 @@
 RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live menu from the loaded modules, so the menu reflects registered commands instead of a manually typed list.
 
 > [!IMPORTANT]
-> **195 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
+> **282 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
 
 ## ⚡ COMMAND MATRIX
 
@@ -94,7 +94,7 @@ RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live men
 - These commands download source archives; they do not execute, install, or deploy code.
 - Review downloaded code before running it. A GitHub repository is not automatically trustworthy.
 
-### 🎨 Media tools
+### 🤖 Automation and advanced protection\n\n- `.autoreact on/off`, `.setreact ❤️` — automatic reactions and custom emoji.\n- `.addreply keyword | response`, `.delreply keyword`, `.listreply` — keyword-based auto replies.\n- `.addbadword`, `.delbadword`, `.listbadwords`, `.antibadword on/off` — group word filter.\n- `.antisticker`, `.antitag`, `.antidemote`, `.antipromote` — group protections (requires bot admin rights).\n- `.upponnas`, `.romanticstory`, `.darkromance` — short, non-explicit fictional story prompts.\n- 69 extra text, calculator, conversion and fun tools are listed in the live `.menu`.\n\n### 🎨 Media tools
 
 - `.sticker` — create a sticker from a replied image.
 - `.toimg` — convert a replied static sticker to PNG.
@@ -160,10 +160,10 @@ npm start
 ```
 
 ### Pair WhatsApp
-1. Start the bot and wait for the pairing code in your own terminal.
-2. Open WhatsApp → **Linked Devices**.
-3. Choose **Link a Device** → **Link with phone number instead**.
-4. Enter the code shown by your own bot process.
+1. Set `PAIRING_NUMBER` in `.env` (or `pairingNumber` in `src/config.js`); if blank, the bot uses `OWNER_NUMBER`.\n2. Start the bot and wait for the pairing code in your own terminal.
+3. Open WhatsApp → **Linked Devices**.
+4. Choose **Link a Device** → **Link with phone number instead**.
+5. Enter the code shown by your own bot process.
 
 Keep the pairing code private. The session is stored in `.auth/`; do not upload or share it.
 
@@ -175,7 +175,7 @@ Keep the pairing code private. The session is stored in `.auth/`; do not upload 
 | `PREFIX` | Command prefix | `.` |
 | `OWNER_NAME` | Owner label | `RAFSAN X` |
 | `ADMIN_NAME` | Admin label | `NOT SET` |
-| `OWNER_NUMBER` | Owner number with country code | Empty |
+| `OWNER_NUMBER` | Owner identity for owner-only commands | Empty |\n| `PAIRING_NUMBER` | Number to link with WhatsApp; blank reuses OWNER_NUMBER | Empty |
 | `TIMEZONE` | Time zone | `Asia/Dhaka` |
 | `LANGUAGE` | Menu language setting | `en` |
 | `BOT_MODE` | `private` or `public` | `private` |
@@ -218,7 +218,7 @@ GitHub Actions results are shown in the [Actions tab](https://github.com/mmd4193
 - WhatsApp does not provide this bot with a separate group Story/Status feed. `.groupstorystatus` explains that limitation; it does not delete a nonexistent group story.
 - Anti-spam and anti-flood are basic in-memory rate checks; cooldown history resets when the process restarts.
 - Anti-forward depends on forwarding metadata being present in the message payload.
-- Media moderation needs the bot to be a group admin and may not cover every message type.
+- Media and word moderation need the bot to be a group admin and may not cover every message type.\n- Anti-demote / anti-promote attempt to reverse role changes; WhatsApp role hierarchy may prevent reversal.\n- Antistatus is intentionally not implemented: status posts are not a group feed and should not be silently monitored.
 - GitHub archive commands only download public repository ZIP files and have a 12 MB cap.
 - YouTube audio retrieval may fail due to upstream changes, network restrictions or provider availability.
 - Baileys compatibility can change when WhatsApp updates its web protocol.

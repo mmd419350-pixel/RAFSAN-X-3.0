@@ -5,7 +5,7 @@
   "type": "module",
   "description": "RAFSAN-X 3.0 WhatsApp bot project",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "scripts": {
     "start": "node src/index.js",

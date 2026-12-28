@@ -1,16 +1,18 @@
 import { config, validateConfig } from "./config.js";
-import { commandCatalog } from "./menu/catalog.js";
+import { listCommands } from "./commands/registry.js";
+import "./commands/core.js";
 import { renderMenu } from "./menu/renderer.js";
+import { startWhatsApp } from "./whatsapp/connection.js";
 
-for (const warning of validateConfig()) {
-  console.warn(`[CONFIG] ${warning}`);
-}
+for (const warning of validateConfig()) console.warn(`[CONFIG] ${warning}`);
 
 if (process.argv.includes("--menu")) {
   console.log(renderMenu());
 } else {
-  console.log(`${config.botName} menu engine is ready.`);
-  console.log(`Registered starter commands: ${commandCatalog.length}`);
-  console.log("Run npm run menu to preview the menu.");
-  console.log("WhatsApp connection and command handlers are not configured yet.");
+  console.log(`⚡ ${config.botName} starting...`);
+  console.log(`Registered commands: ${listCommands().length}`);
+  startWhatsApp().catch((error) => {
+    console.error("WhatsApp startup failed:", error);
+    process.exitCode = 1;
+  });
 }

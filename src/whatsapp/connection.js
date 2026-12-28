@@ -201,6 +201,30 @@ export async function startWhatsApp() {
   });
   sock.ev.on("group-participants.update", async (update) => {
     const settings = groupStore.get(update.id, {});
+    const botNumber = jidNumber(sock.user?.id);
+    const actor = jidNumber(update.author);
+    const participants = Array.isArray(update.participants) ? update.participants : [];
+    if (actor !== botNumber && participants.length && (update.action === "promote" || update.action === "demote")) {
+      const shouldReverse = update.action === "promote" ? settings.antipromote : settings.antidemote;
+      if (shouldReverse) {
+        try {
+          const metadata = await sock.groupMetadata(update.id);
+          const botParticipant = metadata.participants.find((p) => jidNumber(p.id) === botNumber);
+          if (botParticipant?.admin) {
+            const guardKey = update.id + ":" + update.action + ":" + participants.map(jidNumber).join(",");
+            if (!roleRevertGuard.has(guardKey)) {
+              roleRevertGuard.add(guardKey);
+              const reverseAction = update.action === "promote" ? "demote" : "promote";
+              await sock.groupParticipantsUpdate(update.id, participants, reverseAction);
+              setTimeout(() => roleRevertGuard.delete(guardKey), 10000);
+              await sock.sendMessage(update.id, { text: "🛡️ " + (update.action === "promote" ? "Anti-promote" : "Anti-demote") + ": role change was reversed." });
+            }
+          }
+        } catch (error) {
+          logger.warn({ err: error }, "Could not enforce anti-role-change setting");
+        }
+      }
+    }
     const isJoin = update.action === "add";
     const enabled = isJoin ? settings.welcome : settings.goodbye;
     if (!enabled || !Array.isArray(update.participants) || !update.participants.length) return;

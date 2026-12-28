@@ -122,3 +122,5 @@ command("bestfriend", "FUN", "Show a friendly message", async (ctx) => reply(ctx
 
 import "./utility.js";
 import "./advanced.js";
+
+import "./bunny-pack.js";

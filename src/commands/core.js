@@ -124,3 +124,5 @@ import "./utility.js";
 import "./advanced.js";
 
 import "./bunny-pack.js";
+
+import "./extended-pack.js";

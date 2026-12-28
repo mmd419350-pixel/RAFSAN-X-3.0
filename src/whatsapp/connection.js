@@ -23,7 +23,8 @@ const slowmodeMessages = new Map();
 const roleRevertGuard = new Set();
 
 const digits = (value) => String(value || "").replace(/\D/g, "");
-const jidNumber = (jid) => String(jid || "").split("@")[0].split(":")[0];
+const normalizeJid = (jid) => String(jid || "").replace(/:\d+(?=@)/, "");
+const jidNumber = (jid) => normalizeJid(jid).split("@")[0];
 
 function extractText(message) {
   const msg = message.message || {};
@@ -36,8 +37,8 @@ function extractText(message) {
 async function handleIncoming(sock, message) {
   if (!message.message) return;
   const chat = message.key.remoteJid;
-  const ownJid = String(sock.user?.id || "").split(":")[0];
-  const isSelfChat = Boolean(chat && ownJid && chat === ownJid);
+  const ownJid = normalizeJid(sock.user?.id);
+  const isSelfChat = Boolean(chat && ownJid && normalizeJid(chat) === ownJid);
   if (message.key?.fromMe && !isSelfChat) return;
   if (!chat || chat === "status@broadcast") return;
   const isGroup = chat.endsWith("@g.us");
@@ -221,6 +222,7 @@ export async function startWhatsApp() {
       }
     }
     if (connection === "close") {
+      if (!state.creds.registered) pairingRequested = false;
       const status = lastDisconnect?.error?.output?.statusCode;
       if (status === DisconnectReason.loggedOut) {
         console.error("❌ WhatsApp session logged out. Pair again only if you intended to unlink this device.");

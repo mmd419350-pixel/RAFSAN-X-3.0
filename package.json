@@ -1,0 +1,13 @@
+{
+  "name": "rafsan-x-3.0",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RAFSAN-X 3.0 WhatsApp bot project",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "menu": "node src/index.js --menu",
+    "test": "node --test"
+  }
+}

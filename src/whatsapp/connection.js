@@ -15,6 +15,7 @@ const globalStore = await new JsonStore("data/bot.json", {
 const groupStore = await new JsonStore("data/groups.json", {}).load();
 let reconnecting = false;
 const recentMessages = new Map();
+const slowmodeMessages = new Map();
 
 const digits = (value) => String(value || "").replace(/\D/g, "");
 const jidNumber = (jid) => String(jid || "").split("@")[0].split(":")[0];
@@ -36,7 +37,8 @@ async function handleIncoming(sock, message) {
   const sender = jidNumber(senderJid);
   const owner = Boolean(config.ownerNumber) && sender.endsWith(config.ownerNumber);
   const body = extractText(message).trim();
-  if (!body) return;
+  const messageContent = message.message || {};
+  const hasMedia = Boolean(messageContent.imageMessage || messageContent.videoMessage || messageContent.audioMessage || messageContent.documentMessage || messageContent.stickerMessage);
 
   let metadata = null;
   let isAdmin = false;
@@ -70,12 +72,42 @@ async function handleIncoming(sock, message) {
       }
     }
 
-    if (groupSettings.antilink && /https?:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(body) && !isAdmin && !owner && botIsAdmin) {
+    if (botIsAdmin && !isAdmin && !owner) {
+      if (groupSettings.antimedia && hasMedia) {
+        await sock.sendMessage(chat, { delete: message.key });
+        return;
+      }
+      const contextInfo = messageContent.extendedTextMessage?.contextInfo ||
+        messageContent.imageMessage?.contextInfo || messageContent.videoMessage?.contextInfo ||
+        messageContent.documentMessage?.contextInfo || messageContent.audioMessage?.contextInfo || {};
+      if (groupSettings.antiforward && Number(contextInfo.forwardingScore || 0) > 0) {
+        await sock.sendMessage(chat, { delete: message.key });
+        return;
+      }
+      if (groupSettings.antimention && (contextInfo.mentionedJid || []).length > 5) {
+        await sock.sendMessage(chat, { delete: message.key });
+        return;
+      }
+      const cooldown = Number(groupSettings.slowmodeSeconds || 0);
+      if (cooldown > 0) {
+        const key = chat + ":" + sender;
+        const now = Date.now();
+        const previous = slowmodeMessages.get(key) || 0;
+        if (now - previous < cooldown * 1000) {
+          await sock.sendMessage(chat, { delete: message.key });
+          return;
+        }
+        slowmodeMessages.set(key, now);
+      }
+    }
+
+    if (groupSettings.antilink && /https?:\\/\\/(chat\\.whatsapp\\.com|wa\\.me)\\//i.test(body) && !isAdmin && !owner && botIsAdmin) {
       await sock.sendMessage(chat, { delete: message.key });
       return;
     }
   }
 
+  if (!body) return;
   const prefix = globalStore.get("prefix", config.prefix);
   if (!body.startsWith(prefix)) {
     if (globalStore.get("autoreply", false) && !isGroup) {

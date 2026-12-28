@@ -14,6 +14,13 @@ A modular Node.js WhatsApp bot foundation using the Baileys WhatsApp Web library
 
 The project is still under active development. Implemented modules include basic utilities and games, single-member group moderation, group settings, image-to-sticker and static-sticker-to-PNG conversion, and YouTube audio search/download via the `.play` command. YouTube playback depends on upstream availability and may occasionally be rate-limited. AI, social-platform downloaders, advanced search, upload hosting, and animated/video sticker conversion are not included yet.
 
+## Newly added commands
+
+- **Group actions:** `.kick`, `.promote`, `.demote` (reply to or mention one member), `.groupname`, `.groupdesc`, `.grouplink`, `.revokelink`, `.mute`, `.unmute`, and `.tagadmins`.
+- **Media/stickers:** `.sticker` converts a replied image to a sticker; `.toimg` converts a replied static sticker to PNG.
+- **Music:** `.play <song name>` (aliases: `.song`, `.ytaudio`) searches YouTube and attempts to send audio. It is limited to 10-minute results and 18 MB output; upstream YouTube restrictions can still interrupt downloads.
+- **Menu media:** the default menu sends the repository's custom SVG artwork. Set `MENU_MEDIA=video` and provide a direct MP4 URL in `MENU_VIDEO_URL` to use a hosted video; if no video URL is set, the menu falls back to the image.
+
 ## Requirements
 
 - Node.js 20 or newer

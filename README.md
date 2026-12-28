@@ -21,7 +21,7 @@
 ║  COMMANDS   :: LIVE REGISTRY COUNT                         ║
 ║  PREFIX     :: .                                            ║
 ║  SECURITY   :: OWNER + GROUP ROLE CHECKS                    ║
-║  MODULES    :: 8 COMMAND PACKS                              ║
+║  MODULES    :: MODULAR COMMAND PACKS                       ║
 ║  STATUS     :: SOURCE CONFIGURED • LIVE PAIRING NOT CLAIMED ║
 ╚════════════════════════════════════════════════════════════╝
 ```
@@ -137,6 +137,7 @@ External search commands depend on their public upstream services and may be tem
 
 - `.autoreact on/off`, `.setreact ❤️` — automatic reactions and custom emoji.
 - `.autotyping on/off/status` — owner-controlled typing presence before command replies.
+- `.autotyping on/off/status` — owner-controlled typing presence before command replies.
 - `.addreply keyword | response`, `.delreply keyword`, `.listreply` — keyword-based auto replies.
 - `.addbadword`, `.delbadword`, `.listbadwords`, `.antibadword on/off` — group word filter.
 - `.antisticker`, `.antitag`, `.antidemote`, `.antipromote` — group protections (requires bot admin rights).
@@ -183,6 +184,41 @@ External search commands depend on their public upstream services and may be tem
 - **Local persistence:** bot settings and group settings are stored in JSON files under `data/`.
 - **GitHub archives:** public source ZIP downloads only; no remote code execution.
 - **No fabricated integrations:** AI providers, social-media downloaders, status scraping, private-account access and View Once bypass are not claimed as features.
+
+### Bot access modes
+
+Owner-only command: `.mode` (aliases: `.botmode`, `.setmode`). Run it without an argument to view the current mode.
+
+- `.mode public` — commands available in groups and DMs.
+- `.mode groups` — commands available in group chats only.
+- `.mode dms` — commands available in private chats only.
+- `.mode admins` — only group admins and the bot owner can run commands.
+- `.mode private` / `.mode silent` — only the bot owner can run commands.
+- `.mode default` — reset to public mode.
+
+The owner can always use commands in every mode. The selected mode is saved in the bot data store and survives restarts.
+
+### ✍️ Text font tools
+
+- `.font <style> <text>` — convert Latin letters and digits to Unicode styles: bold, italic, bolditalic, script, fraktur, double, monospace, sansbold, circle, fullwidth.
+- `.allfont <text>` — preview the text in every supported style.
+
+### 📦 Developer tools
+
+- `.npm <package-name>` — look up public npm package metadata, latest version, license, homepage and repository.
+
+### 👥 Group join requests
+
+- `.joinrequests` — list pending join requests (group admins only; phone identifiers are masked).
+- `.acceptrequest <token>` / `.rejectrequest <token>` — approve or reject one selected request using its displayed token. No bulk action is provided.
+
+### 🔒 View Once command policy
+
+- `.vv` / `.viewonce` / `.vo` displays safe usage guidance only. It does not download, copy or repost View Once media. Ask the sender to resend the media normally if you need a copy.
+
+### 🧮 Calculator safety
+
+- `.calc` evaluates basic arithmetic using a restricted parser (`+`, `-`, `*`, `/`, `%`, parentheses). It does not use JavaScript `eval` or `Function`.
 
 ## 🚀 INSTALLATION
 
@@ -271,7 +307,9 @@ GitHub Actions results are shown in the [Actions tab](https://github.com/mmd4193
 - WhatsApp does not provide this bot with a separate group Story/Status feed. `.groupstorystatus` explains that limitation; it does not delete a nonexistent group story.
 - Anti-spam and anti-flood are basic in-memory rate checks; cooldown history resets when the process restarts.
 - Anti-forward depends on forwarding metadata being present in the message payload.
-- Media and word moderation need the bot to be a group admin and may not cover every message type.\n- Anti-demote / anti-promote attempt to reverse role changes; WhatsApp role hierarchy may prevent reversal.\n- Antistatus is intentionally not implemented: status posts are not a group feed and should not be silently monitored.
+- Media and word moderation need the bot to be a group admin and may not cover every message type.
+- Anti-demote / anti-promote attempt to reverse role changes; WhatsApp role hierarchy may prevent reversal.
+- Antistatus is intentionally not implemented: status posts are not a group feed and should not be silently monitored.
 - GitHub archive commands only download public repository ZIP files and have a 12 MB cap.
 - YouTube audio retrieval may fail due to upstream changes, network restrictions or provider availability.
 - Baileys compatibility can change when WhatsApp updates its web protocol.
@@ -316,35 +354,3 @@ README.md
 <sub>Personal and authorized use only.</sub>
 
 </div>
-
-- `.autotyping on/off/status` — owner-controlled typing presence before command replies.\n\n### Bot access modes
-
-Owner-only command: `.mode` (aliases: `.botmode`, `.setmode`). Run it without an argument to view the current mode.
-
-- `.mode public` — commands available in groups and DMs.
-- `.mode groups` — commands available in group chats only.
-- `.mode dms` — commands available in private chats only.
-- `.mode admins` — only group admins and the bot owner can run commands.
-- `.mode private` / `.mode silent` — only the bot owner can run commands.
-- `.mode default` — reset to public mode.
-
-The owner can always use commands in every mode. The selected mode is saved in the bot data store and survives restarts.
-
-### ✍️ Text font tools
-- `.font <style> <text>` — convert Latin letters and digits to Unicode styles: bold, italic, bolditalic, script, fraktur, double, monospace, sansbold, circle, fullwidth.
-- `.allfont <text>` — preview the text in every supported style.
-
-### 📦 Developer tools
-- `.npm <package-name>` — look up public npm package metadata, latest version, license, homepage and repository.
-
-### 👥 Group join requests
-- `.joinrequests` — list pending join requests (group admins only; phone identifiers are masked).
-- `.acceptrequest <token>` / `.rejectrequest <token>` — approve or reject one selected request. No bulk approval/rejection command is provided.
-
-### 🔒 View Once command policy
-
-- `.vv` / `.viewonce` / `.vo` displays safe usage guidance only. It does not download, copy or repost View Once media. Ask the sender to resend the media normally if you need a copy.
-
-### 🧮 Calculator safety
-
-- `.calc` evaluates basic arithmetic using a restricted parser (`+`, `-`, `*`, `/`, `%`, parentheses). It does not use JavaScript `eval` or `Function`.

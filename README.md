@@ -8,7 +8,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
-[![Commands](https://img.shields.io/badge/COMMANDS-282-00E5FF?style=for-the-badge)](#-command-matrix)
+[![Commands](https://img.shields.io/badge/COMMANDS-271-00E5FF?style=for-the-badge)](#-command-matrix)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
 [![Runtime](https://img.shields.io/badge/RUNTIME-NODE_20%2B-111111?style=for-the-badge)](#-installation)
 
@@ -18,7 +18,7 @@
 ╠════════════════════════════════════════════════════════════╣
 ║  CORE       :: WHATSAPP AUTOMATION / BAILEYS                ║
 ║  RELEASE    :: 3.0.0                                        ║
-║  COMMANDS   :: 282 PRIMARY COMMANDS                         ║
+║  COMMANDS   :: 271 PRIMARY COMMANDS                         ║
 ║  PREFIX     :: .                                            ║
 ║  SECURITY   :: OWNER + GROUP ROLE CHECKS                    ║
 ║  MODULES    :: 8 COMMAND PACKS                              ║
@@ -39,7 +39,7 @@
 RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live menu from the loaded modules, so the menu reflects registered commands instead of a manually typed list.
 
 > [!IMPORTANT]
-> **282 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
+> **271 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
 
 ## ⚡ COMMAND MATRIX
 

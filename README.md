@@ -8,7 +8,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
-[![Commands](https://img.shields.io/badge/COMMANDS-288-00E5FF?style=for-the-badge)](#-command-matrix)
+[![Commands](https://img.shields.io/badge/COMMANDS-302-00E5FF?style=for-the-badge)](#-command-matrix)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
 [![Runtime](https://img.shields.io/badge/RUNTIME-NODE_20%2B-111111?style=for-the-badge)](#-installation)
 
@@ -18,7 +18,7 @@
 ╠════════════════════════════════════════════════════════════╣
 ║  CORE       :: WHATSAPP AUTOMATION / BAILEYS                ║
 ║  RELEASE    :: 3.0.0                                        ║
-║  COMMANDS   :: 288 PRIMARY COMMANDS                         ║
+║  COMMANDS   :: 302 PRIMARY COMMANDS                         ║
 ║  PREFIX     :: .                                            ║
 ║  SECURITY   :: OWNER + GROUP ROLE CHECKS                    ║
 ║  MODULES    :: 8 COMMAND PACKS                              ║
@@ -50,7 +50,7 @@ The media client uses multiple endpoint variants, request timeouts, HTTPS-only m
 RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live menu from the loaded modules, so the menu reflects registered commands instead of a manually typed list.
 
 > [!IMPORTANT]
-> **288 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
+> **302 primary commands** are registered by the current command packs. Aliases are shortcuts and are not counted separately. A command appearing in the menu confirms registration—not that every external network service or WhatsApp permission is currently available. Pairing and live group behaviour still need testing on the user's own WhatsApp account.
 
 ## ⚡ COMMAND MATRIX
 
@@ -91,6 +91,23 @@ RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live men
 
 > [!WARNING]
 > Bulk moderation can seriously disrupt a group. Use `.kickall` and `.kickadmins` only when you are the authorized group owner and have checked the target list. WhatsApp may reject removals based on its own role hierarchy.
+
+### 🌐 GAAJU-inspired search, utility and notes pack
+
+The reviewed archive contained several useful public-information tools. These were reimplemented for RAFSAN-X's ES-module command system rather than copying its monolithic CommonJS handlers.
+
+- `.dict <word>` — English word definition.
+- `.wiki <topic>` — short Wikipedia summary.
+- `.country <name>` — public country facts.
+- `.github <owner/repository>` — public GitHub repository details.
+- `.recipe <meal>` — meal ingredients and recipe instructions.
+- `.numfact <number|random>` — number trivia.
+- `.weather <city>` — current weather via Open-Meteo.
+- `.worldclock <IANA timezone>` — local time in a time zone (example: `.worldclock Asia/Dhaka`).
+- `.age YYYY-MM-DD` and `.countdown YYYY-MM-DD` — date calculations.
+- `.addnote <text>`, `.getnotes`, `.delnote <number>`, `.delallnotes` — private notes scoped to the sender's WhatsApp number, stored locally.
+
+External search commands depend on their public upstream services and may be temporarily unavailable. Notes are stored in the bot's local `data/bot.json`; protect that file and the hosting account.
 
 ### 🧰 GitHub archive tools
 

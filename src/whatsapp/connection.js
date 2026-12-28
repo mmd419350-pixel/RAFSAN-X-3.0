@@ -17,6 +17,7 @@ const globalStore = await new JsonStore("data/bot.json", {
 }).load();
 const groupStore = await new JsonStore("data/groups.json", {}).load();
 let reconnecting = false;
+let pairingRequested = false;
 const recentMessages = new Map();
 const slowmodeMessages = new Map();
 const roleRevertGuard = new Set();
@@ -183,30 +184,41 @@ export async function startWhatsApp() {
     markOnlineOnConnect: false, syncFullHistory: false
   });
   sock.ev.on("creds.update", saveCreds);
-  sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
-    if (qr && !state.creds.registered && /^\d{10,15}$/.test(config.pairingNumber) && !reconnecting) {
-      reconnecting = true;
-      try {
-        console.log("📲 Session not linked. Requesting a WhatsApp pairing code...");
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-        const code = await sock.requestPairingCode(digits(config.pairingNumber));
-        console.log("\n╭━━〔 RAFSAN-X LINK DEVICE 〕━━╮");
-        console.log("┃ 🔐 Pairing Code:", code);
-        console.log("┃ WhatsApp → Linked Devices → Link with phone number");
-        console.log("╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯\n");
-        console.log("⚠️ Keep this code private. Never share it with anyone.");
-      } catch (error) {
-        console.error("❌ Pairing code request failed:", error.message);
-        console.error("Check PAIRING_NUMBER in .env (country code + number, digits only; 10–15 digits) and try again.");
-      } finally {
-        reconnecting = false;
+  sock.ev.on("connection.update", async ({ connection, lastDisconnect }) => {
+    if (connection === "connecting") {
+      console.log("🔄 WhatsApp connection is being established...");
+      if (!state.creds.registered && !pairingRequested) {
+        if (!/^\d{10,15}$/.test(config.pairingNumber)) {
+          console.error("❌ Pairing number missing/invalid. Set PAIRING_NUMBER in the panel environment variables.");
+        } else {
+          pairingRequested = true;
+          try {
+            console.log("📲 Session not linked. Requesting a WhatsApp pairing code...");
+            await new Promise((resolve) => setTimeout(resolve, 1800));
+            const code = await sock.requestPairingCode(digits(config.pairingNumber));
+            console.log("\n╭━━〔 RAFSAN-X LINK DEVICE 〕━━╮");
+            console.log("┃ 🔐 Pairing Code:", code);
+            console.log("┃ WhatsApp → Linked Devices → Link with phone number");
+            console.log("╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯\n");
+            console.log("⚠️ Keep this code private. Never share it with anyone.");
+          } catch (error) {
+            pairingRequested = false;
+            console.error("❌ Pairing code request failed:", error?.message || error);
+            console.error("Check PAIRING_NUMBER: country code + number, digits only.");
+          }
+        }
       }
     }
-    if (connection === "connecting") console.log("🔄 WhatsApp connection is being established...");
     if (connection === "open") {
       console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
       console.log("💾 Session credentials are saved locally in .auth.");
-      console.log("🤖 Bot is ready. Send .menu to view commands.");
+      console.log("🤖 Bot is ready. Send .ping or .menu to test commands.");
+      const selfJid = sock.user?.id;
+      if (selfJid) {
+        await sock.sendMessage(selfJid, { text: "✅ RAFSAN-X 3.0 connected successfully.\nSend .ping to test the command handler." }).catch((error) => {
+          logger.warn({ err: error }, "Could not send connection confirmation to self chat");
+        });
+      }
     }
     if (connection === "close") {
       const status = lastDisconnect?.error?.output?.statusCode;

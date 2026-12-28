@@ -32,5 +32,5 @@ export function renderMenu({ commands = listCommands(), now = new Date() } = {})
     lines.push("┣━━━━━━━━━━━━━━━━━━━━━━━┫");
   }
   lines.push("┃ FAST • STABLE • SECURE", "╰━━━━━━━━━━━━━━━━━━━━━━━╯");
-  return lines.join("\\n");
+  return lines.join("\n");
 }

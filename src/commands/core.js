@@ -174,3 +174,7 @@ import "./gaaju-games-pack.js";
 import "./gaaju-utility-pack.js";
 
 import "./vv-pack.js";
+
+import "./font-pack.js";
+import "./npm-pack.js";
+import "./join-requests-pack.js";

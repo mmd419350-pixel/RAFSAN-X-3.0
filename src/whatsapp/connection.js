@@ -77,7 +77,19 @@ async function handleIncoming(sock, message) {
     }
 
     if (botIsAdmin && !isAdmin && !owner) {
-      if (groupSettings.antibadword && (groupSettings.badwords || []).some((word) => word && body.toLocaleLowerCase().includes(String(word).toLocaleLowerCase()))) {\n        await sock.sendMessage(chat, { delete: message.key });\n        return;\n      }\n      if (groupSettings.antisticker && messageContent.stickerMessage) {\n        await sock.sendMessage(chat, { delete: message.key });\n        return;\n      }\n      if (groupSettings.antitag && (messageContent.extendedTextMessage?.contextInfo?.mentionedJid || []).length > 0) {\n        await sock.sendMessage(chat, { delete: message.key });\n        return;\n      }\n      if (groupSettings.antimedia && hasMedia) {
+      if (groupSettings.antibadword && (groupSettings.badwords || []).some((word) => word && body.toLocaleLowerCase().includes(String(word).toLocaleLowerCase()))) {
+        await sock.sendMessage(chat, { delete: message.key });
+        return;
+      }
+      if (groupSettings.antisticker && messageContent.stickerMessage) {
+        await sock.sendMessage(chat, { delete: message.key });
+        return;
+      }
+      if (groupSettings.antitag && (messageContent.extendedTextMessage?.contextInfo?.mentionedJid || []).length > 0) {
+        await sock.sendMessage(chat, { delete: message.key });
+        return;
+      }
+      if (groupSettings.antimedia && hasMedia) {
         await sock.sendMessage(chat, { delete: message.key });
         return;
       }

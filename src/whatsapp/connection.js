@@ -10,12 +10,16 @@ const globalStore = await new JsonStore("data/bot.json", {
   autoreply: false,
   autoreplyText: "Thanks for your message! I'll get back to you soon.",
   mode: config.mode,
-  prefix: config.prefix
+  prefix: config.prefix,
+  autoreact: false,
+  reactEmoji: "✨",
+  keywordReplies: {}
 }).load();
 const groupStore = await new JsonStore("data/groups.json", {}).load();
 let reconnecting = false;
 const recentMessages = new Map();
 const slowmodeMessages = new Map();
+const roleRevertGuard = new Set();
 
 const digits = (value) => String(value || "").replace(/\D/g, "");
 const jidNumber = (jid) => String(jid || "").split("@")[0].split(":")[0];
@@ -73,7 +77,7 @@ async function handleIncoming(sock, message) {
     }
 
     if (botIsAdmin && !isAdmin && !owner) {
-      if (groupSettings.antimedia && hasMedia) {
+      if (groupSettings.antibadword && (groupSettings.badwords || []).some((word) => word && body.toLocaleLowerCase().includes(String(word).toLocaleLowerCase()))) {\n        await sock.sendMessage(chat, { delete: message.key });\n        return;\n      }\n      if (groupSettings.antisticker && messageContent.stickerMessage) {\n        await sock.sendMessage(chat, { delete: message.key });\n        return;\n      }\n      if (groupSettings.antitag && (messageContent.extendedTextMessage?.contextInfo?.mentionedJid || []).length > 0) {\n        await sock.sendMessage(chat, { delete: message.key });\n        return;\n      }\n      if (groupSettings.antimedia && hasMedia) {
         await sock.sendMessage(chat, { delete: message.key });
         return;
       }
@@ -155,12 +159,12 @@ export async function startWhatsApp() {
   });
   sock.ev.on("creds.update", saveCreds);
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
-    if (qr && !sock.authState.creds.registered && config.ownerNumber && !reconnecting) {
+    if (qr && !sock.authState.creds.registered && config.pairingNumber && !reconnecting) {
       reconnecting = true;
       try {
         console.log("📲 Session not linked. Requesting a WhatsApp pairing code...");
         await new Promise((resolve) => setTimeout(resolve, 1200));
-        const code = await sock.requestPairingCode(digits(config.ownerNumber));
+        const code = await sock.requestPairingCode(digits(config.pairingNumber));
         console.log("\n╭━━〔 RAFSAN-X LINK DEVICE 〕━━╮");
         console.log("┃ 🔐 Pairing Code:", code);
         console.log("┃ WhatsApp → Linked Devices → Link with phone number");
@@ -168,7 +172,7 @@ export async function startWhatsApp() {
         console.log("⚠️ Keep this code private. Never share it with anyone.");
       } catch (error) {
         console.error("❌ Pairing code request failed:", error.message);
-        console.error("Check OWNER_NUMBER (country code + number, digits only) and try again.");
+        console.error("Check PAIRING_NUMBER in config.js / .env (country code + number, digits only) and try again.");
       } finally {
         reconnecting = false;
       }

@@ -133,4 +133,4 @@ import "./feature-pack.js";
 
 import "./mega-pack.js";
 
-import "./automation-pack.js";
+import "./automation-pack.js";\n\nimport "./media-pack.js";\n

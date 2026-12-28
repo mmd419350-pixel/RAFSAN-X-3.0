@@ -79,9 +79,15 @@ add("play","MUSIC","Search YouTube and send the selected audio",async(ctx)=>{
  if(!video)return send(ctx,"No matching YouTube video was found.");
  if(video.seconds>600)return send(ctx,"This audio is longer than the 10-minute safety limit.");
  await send(ctx,`🎵 ${video.title}\n⏱️ ${video.timestamp}\n🔗 ${video.url}\nPreparing audio…`);
- const stream=ytdl(video.url,{quality:"highestaudio",filter:"audioonly",requestOptions:{headers:{"user-agent":"Mozilla/5.0"}}});
+ const info=await ytdl.getInfo(video.url);
+ const format=ytdl.chooseFormat(info.formats,{quality:"highestaudio",filter:"audioonly"});
+ if(!format?.url)return send(ctx,"No compatible audio stream is available for this video.");
+ const stream=ytdl.downloadFromInfo(info,{format});
  const chunks=[];let size=0;
  for await(const chunk of stream){size+=chunk.length;if(size>18*1024*1024){stream.destroy();throw new Error("Audio exceeds 18 MB limit.");}chunks.push(chunk);}
  const audio=Buffer.concat(chunks);
- return ctx.sock.sendMessage(ctx.chat,{audio,mimetype:"audio/mpeg",fileName:(video.title.replace(/[\\/:*?\"<>|]/g,"_").slice(0,80)||"audio")+".mp3",ptt:false},{quoted:ctx.message});
+ const container=String(format.container||"webm").toLowerCase();
+ const mimeType=container==="mp4"?"audio/mp4":"audio/webm";
+ const extension=container==="mp4"?"m4a":"webm";
+ return ctx.sock.sendMessage(ctx.chat,{audio,mimetype:mimeType,fileName:(video.title.replace(/[\\/:*?\"<>|]/g,"_").slice(0,80)||"audio")+"."+extension,ptt:false},{quoted:ctx.message});
 },["song","ytaudio"]);

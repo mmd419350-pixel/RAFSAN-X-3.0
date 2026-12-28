@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#030712"/><stop offset=".55" stop-color="#071b39"/><stop offset="1" stop-color="#19072e"/></linearGradient>
+ <linearGradient id="neon" x2="1" y2="0"><stop stop-color="#00e5ff"/><stop offset=".55" stop-color="#477bff"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<g fill="none" stroke="url(#neon)" opacity=".55"><path d="M0 120H260L330 190H870L940 120H1200M0 680H250L330 600H870L950 680H1200" stroke-width="4"/><path d="M70 0V180L150 260M1130 0V180L1050 260M70 800V620L150 540M1130 800V620L1050 540" stroke-width="3"/></g>
+<g fill="none" stroke="#00d9ff" opacity=".35"><circle cx="600" cy="310" r="185" stroke-width="3"/><circle cx="600" cy="310" r="220" stroke-width="1"/><path d="M600 50V570M340 310H860" /></g>
+<g filter="url(#glow)" fill="none" stroke="url(#neon)" stroke-width="13"><path d="M520 250c0-65 45-110 110-110s110 45 110 110v100c0 65-45 110-110 110s-110-45-110-110z"/><path d="M565 275h130v85H565z" stroke-width="8"/></g>
+<text x="600" y="535" text-anchor="middle" fill="#f8fafc" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="3">RAFSAN-X</text>
+<text x="600" y="635" text-anchor="middle" fill="#22d3ee" font-family="Arial,sans-serif" font-size="92" font-weight="900">3.0</text>
+<rect x="275" y="685" width="650" height="65" rx="18" fill="#050b1d" stroke="url(#neon)" stroke-width="3"/>
+<text x="600" y="730" text-anchor="middle" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="5">FAST • STABLE • SECURE</text>
+</svg>

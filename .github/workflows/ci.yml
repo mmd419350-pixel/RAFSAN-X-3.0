@@ -27,4 +27,4 @@ jobs:
       - name: Summarize dependency advisories
         run: |
           npm audit --json > audit-report.json || true
-          node -e "const fs=require('fs'); let a={}; try { a=JSON.parse(fs.readFileSync('audit-report.json','utf8')); } catch { console.log('Audit report unavailable'); process.exit(0); } console.log('Audit summary:', JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + v.severity + ', direct=' + v.isDirect + ', fixAvailable=' + JSON.stringify(v.fixAvailable));"
+          node -e "const fs=require('fs'); let a={}; try { a=JSON.parse(fs.readFileSync('audit-report.json','utf8')); } catch { console.log('Audit report unavailable'); process.exit(0); } console.log('Audit summary:', JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,direct:v.isDirect,range:v.range,via:(v.via||[]).map(x=>typeof x==='string'?x:{title:x.title,url:x.url,range:x.range}),fixAvailable:v.fixAvailable}));"

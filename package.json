@@ -4,10 +4,17 @@
   "private": true,
   "type": "module",
   "description": "RAFSAN-X 3.0 WhatsApp bot project",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/index.js",
     "menu": "node src/index.js --menu",
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/whatsapp/connection.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.21",
+    "pino": "^9.6.0"
   }
 }

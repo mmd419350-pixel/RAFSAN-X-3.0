@@ -1,0 +1,20 @@
+import {registerCommand} from "./registry.js";
+import {searchYoutube,downloadYoutube,downloadPlatform} from "../lib/media-api.js";
+const add=(name,description,execute,aliases=[])=>registerCommand({name,category:"MEDIA-DOWNLOAD",description,execute,aliases});
+const send=(c,t)=>c.sock.sendMessage(c.chat,{text:String(t)},{quoted:c.message});
+const arg=c=>String(c.rawArgs||"").trim();
+const filename=s=>String(s||"media").replace(/[\\/:*?"<>|\u0000-\u001f]/g,"_").slice(0,75)||"media";
+const size=b=>(b.length/1048576).toFixed(2)+" MB";
+async function play(c,q){if(!q)return send(c,"ব্যবহার: .play <গানের নাম>");if(q.length>150)return send(c,"সার্চ ১৫০ অক্ষরের মধ্যে দিন।");await c.sock.sendMessage(c.chat,{react:{text:"🎵",key:c.message.key}});const v=await searchYoutube(q);if(v.seconds>600)return send(c,"এই কমান্ডে সর্বোচ্চ ১০ মিনিটের অডিও পাঠানো যাবে।");const m=await downloadYoutube(v.url,"audio");return c.sock.sendMessage(c.chat,{audio:m.buffer,mimetype:m.mimeType,fileName:filename(v.title)+".mp3",ptt:false},{quoted:c.message});}
+add("play","Search YouTube and send audio with multi-provider API fallback",async c=>{try{return await play(c,arg(c));}catch(e){return send(c,"❌ গান পাঠানো যায়নি। API/ভিডিও সাময়িক unavailable হতে পারে।\n"+String(e.message||e).slice(0,160));}},["song","music","playsong"]);
+add("yta","Download audio from a public YouTube URL",async c=>{const u=arg(c);if(!/^https?:\/\//i.test(u))return send(c,"ব্যবহার: .yta <YouTube URL>");try{const m=await downloadYoutube(u,"audio");return c.sock.sendMessage(c.chat,{audio:m.buffer,mimetype:m.mimeType,fileName:filename(m.title)+".mp3",ptt:false},{quoted:c.message});}catch(e){return send(c,"❌ Audio failed: "+String(e.message||e).slice(0,160));}},["ytmp3","ytaudio"]);
+add("ytv","Download a public YouTube video",async c=>{const u=arg(c);if(!/^https?:\/\//i.test(u))return send(c,"ব্যবহার: .ytv <YouTube URL>");try{const m=await downloadYoutube(u,"video");return c.sock.sendMessage(c.chat,{video:m.buffer,mimetype:m.mimeType,caption:"🎬 "+m.title+"\n"+size(m.buffer)},{quoted:c.message});}catch(e){return send(c,"❌ Video failed: "+String(e.message||e).slice(0,160));}},["ytmp4","ytvideo"]);
+add("ytsearch","Search YouTube and show a public result",async c=>{const q=arg(c);if(!q)return send(c,"ব্যবহার: .ytsearch <query>");try{const v=await searchYoutube(q);return send(c,"🔎 "+v.title+"\n👤 "+(v.channel||"Unknown")+"\n⏱️ "+(v.duration||"Unknown")+"\n🔗 "+v.url);}catch(e){return send(c,"Search failed: "+String(e.message||e).slice(0,150));}},["yts"]);
+const platform=(name,p,aliases=[])=>add(name,"Download public "+p+" media",async c=>{const u=arg(c).split(/\s+/)[0];if(!/^https?:\/\//i.test(u))return send(c,"ব্যবহার: ."+name+" <public URL>");try{const m=await downloadPlatform(p,u),caption="📥 "+p.toUpperCase()+"\n"+m.title+"\n"+size(m.buffer);if(m.kind==="audio")return c.sock.sendMessage(c.chat,{audio:m.buffer,mimetype:m.mimeType,fileName:filename(m.title)+".mp3",ptt:false},{quoted:c.message});if(m.kind==="video")return c.sock.sendMessage(c.chat,{video:m.buffer,mimetype:m.mimeType,caption},{quoted:c.message});return c.sock.sendMessage(c.chat,{document:m.buffer,mimetype:m.mimeType,fileName:filename(m.title)},{quoted:c.message});}catch(e){return send(c,"❌ "+p+" download failed; public API availability varies. "+String(e.message||e).slice(0,130));}},aliases);
+platform("fb","facebook",["facebook","fbdl"]);
+platform("ig","instagram",["instagram","insta"]);
+platform("tt","tiktok",["tiktok"]);
+platform("spotify","spotify",["sp","spotifydl"]);
+platform("sc","soundcloud",["soundcloud","scloud"]);
+platform("pin","pinterest",["pinterest","pindl"]);
+add("mediahelp","Show supported media commands",async c=>send(c,"╭━━〔 RAFSAN-X MEDIA 〕━━╮\n.play <song> — YouTube audio\n.yta <YouTube URL> — Audio\n.ytv <YouTube URL> — Video\n.ytsearch <query> — Search\n.fb <public URL> — Facebook\n.ig <public URL> — Instagram post/reel\n.tt <public URL> — TikTok\n.spotify <public URL> — Spotify\n.sc <public URL> — SoundCloud\n.pin <public URL> — Pinterest\n╰━━━━━━━━━━━━━━━━━━━━━━╯\nPrivate posts/stories are not supported. Use only media you have permission to use."));

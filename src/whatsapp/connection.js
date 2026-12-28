@@ -12,23 +12,19 @@ const globalStore = await new JsonStore("data/bot.json", {
   mode: config.mode,
   prefix: config.prefix
 }).load();
-
 const groupStore = await new JsonStore("data/groups.json", {}).load();
 let reconnecting = false;
+const recentMessages = new Map();
 
 const digits = (value) => String(value || "").replace(/\D/g, "");
 const jidNumber = (jid) => String(jid || "").split("@")[0].split(":")[0];
 
 function extractText(message) {
   const msg = message.message || {};
-  return msg.conversation ||
-    msg.extendedTextMessage?.text ||
-    msg.imageMessage?.caption ||
-    msg.videoMessage?.caption ||
-    msg.documentMessage?.caption ||
-    msg.buttonsResponseMessage?.selectedButtonId ||
-    msg.listResponseMessage?.singleSelectReply?.selectedRowId ||
-    "";
+  return msg.conversation || msg.extendedTextMessage?.text ||
+    msg.imageMessage?.caption || msg.videoMessage?.caption ||
+    msg.documentMessage?.caption || msg.buttonsResponseMessage?.selectedButtonId ||
+    msg.listResponseMessage?.singleSelectReply?.selectedRowId || "";
 }
 
 async function handleIncoming(sock, message) {
@@ -41,6 +37,42 @@ async function handleIncoming(sock, message) {
   const owner = Boolean(config.ownerNumber) && sender.endsWith(config.ownerNumber);
   const body = extractText(message).trim();
   if (!body) return;
+
+  let metadata = null;
+  let isAdmin = false;
+  let botIsAdmin = false;
+  let groupSettings = {};
+  if (isGroup) {
+    try {
+      metadata = await sock.groupMetadata(chat);
+      const participant = metadata.participants.find((p) => jidNumber(p.id) === sender);
+      const botParticipant = metadata.participants.find((p) => jidNumber(p.id) === jidNumber(sock.user?.id));
+      isAdmin = Boolean(participant?.admin);
+      botIsAdmin = Boolean(botParticipant?.admin);
+      groupSettings = groupStore.get(chat, {});
+    } catch (error) {
+      logger.warn({ err: error }, "Could not load group metadata");
+    }
+
+    if (groupSettings.antispam) {
+      const key = chat + ":" + sender;
+      const now = Date.now();
+      const entries = (recentMessages.get(key) || []).filter((time) => now - time < 7000);
+      entries.push(now);
+      recentMessages.set(key, entries);
+      if (entries.length > 6) {
+        if (botIsAdmin) {
+          await sock.sendMessage(chat, { text: "⚠️ Please slow down; anti-spam protection is enabled." }, { quoted: message });
+        }
+        return;
+      }
+    }
+
+    if (groupSettings.antilink && /https?:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(body) && !isAdmin && !owner && botIsAdmin) {
+      await sock.sendMessage(chat, { delete: message.key });
+      return;
+    }
+  }
 
   const prefix = globalStore.get("prefix", config.prefix);
   if (!body.startsWith(prefix)) {
@@ -59,24 +91,9 @@ async function handleIncoming(sock, message) {
   const command = getCommand(name);
   if (!command) return;
 
-  let metadata = null;
-  let isAdmin = false;
-  let groupSettings = {};
-  if (isGroup) {
-    try {
-      metadata = await sock.groupMetadata(chat);
-      const participant = metadata.participants.find((p) => jidNumber(p.id) === sender);
-      isAdmin = Boolean(participant?.admin);
-      groupSettings = groupStore.get(chat, {});
-    } catch (error) {
-      logger.warn({ err: error }, "Could not load group metadata");
-    }
-  }
-
   const ctx = {
     sock, message, chat, sender, senderJid, body, args, rawArgs,
-    isGroup, isOwner: owner, isAdmin,
-    groupSettings,
+    isGroup, isOwner: owner, isAdmin, groupSettings,
     store: globalStore,
     async saveGroupSetting(key, value) {
       const next = { ...groupStore.get(chat, {}), [key]: value };
@@ -84,10 +101,8 @@ async function handleIncoming(sock, message) {
       ctx.groupSettings = next;
     }
   };
-
   const mode = globalStore.get("mode", config.mode);
-  if (mode === "private" && !owner && !isGroup) return;
-  if (command.ownerOnly && !owner) return sock.sendMessage(chat, { text: "⛔ Owner only." }, { quoted: message });
+  if (mode === "private" && !owner) return;
   try {
     await command.execute(ctx);
   } catch (error) {
@@ -99,13 +114,9 @@ async function handleIncoming(sock, message) {
 export async function startWhatsApp() {
   const { state, saveCreds } = await useMultiFileAuthState(".auth");
   const sock = makeWASocket({
-    auth: state,
-    logger,
-    browser: ["RAFSAN-X", "Chrome", "3.0"],
-    markOnlineOnConnect: false,
-    syncFullHistory: false
+    auth: state, logger, browser: ["RAFSAN-X", "Chrome", "3.0"],
+    markOnlineOnConnect: false, syncFullHistory: false
   });
-
   sock.ev.on("creds.update", saveCreds);
   sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
     if (qr && !sock.authState.creds.registered && config.ownerNumber && !reconnecting) {
@@ -120,7 +131,6 @@ export async function startWhatsApp() {
         reconnecting = false;
       }
     }
-
     if (connection === "open") console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
     if (connection === "close") {
       const status = lastDisconnect?.error?.output?.statusCode;
@@ -137,15 +147,23 @@ export async function startWhatsApp() {
       }
     }
   });
-
+  sock.ev.on("group-participants.update", async (update) => {
+    const settings = groupStore.get(update.id, {});
+    const isJoin = update.action === "add";
+    const enabled = isJoin ? settings.welcome : settings.goodbye;
+    if (!enabled || !Array.isArray(update.participants) || !update.participants.length) return;
+    const mentions = update.participants;
+    const label = isJoin ? "Welcome" : "Goodbye";
+    await sock.sendMessage(update.id, {
+      text: `👋 ${label} ${mentions.map((jid) => "@" + jidNumber(jid)).join(", ")}!`,
+      mentions
+    });
+  });
   sock.ev.on("messages.upsert", async ({ messages, type }) => {
     if (type !== "notify") return;
     for (const message of messages) {
-      try {
-        await handleIncoming(sock, message);
-      } catch (error) {
-        logger.error({ err: error }, "Incoming message handler failed");
-      }
+      try { await handleIncoming(sock, message); }
+      catch (error) { logger.error({ err: error }, "Incoming message handler failed"); }
     }
   });
   return sock;

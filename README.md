@@ -54,17 +54,7 @@ RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live men
 
 ## ⚡ COMMAND MATRIX
 
-| Module | Primary commands |
-|:--|--:|
-| Core, owner and group settings | 19 |
-| Utility and mini-games | 11 |
-| Group actions, stickers and YouTube audio | 13 |
-| Extended text, maths, date and hash tools | 37 |
-| Safe tools and fun | 21 |
-| Group, tools and fun pack | 24 |
-| Uncommon group, media and utility pack | 20 |
-| Mega group, GitHub, media, text and fun pack | 50 |
-| **TOTAL** | **Live count shown by `.menu`** |
+The exact primary-command count is generated from the live registry and shown by `.menu` and at startup. Aliases are shortcuts and are not counted as separate commands. The registry is the source of truth; this README groups major features by category rather than keeping a stale manual total.
 
 ### 🛡️ Group protection and administration
 

@@ -166,3 +166,5 @@ import "./mega-pack.js";
 import "./automation-pack.js";
 
 import "./media-pack.js";
+
+import "./gaaju-inspired-pack.js";

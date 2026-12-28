@@ -22,3 +22,5 @@ jobs:
         run: npm run check
       - name: Run tests
         run: npm test
+      - name: Verify live command menu
+        run: npm run menu

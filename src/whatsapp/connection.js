@@ -54,15 +54,17 @@ async function handleIncoming(sock, message) {
       logger.warn({ err: error }, "Could not load group metadata");
     }
 
-    if (groupSettings.antispam) {
+    if (groupSettings.antispam || groupSettings.antiflood) {
       const key = chat + ":" + sender;
       const now = Date.now();
-      const entries = (recentMessages.get(key) || []).filter((time) => now - time < 7000);
+      const windowMs = groupSettings.antiflood ? 5000 : 7000;
+      const limit = groupSettings.antiflood ? 5 : 6;
+      const entries = (recentMessages.get(key) || []).filter((time) => now - time < windowMs);
       entries.push(now);
       recentMessages.set(key, entries);
-      if (entries.length > 6) {
+      if (entries.length > limit) {
         if (botIsAdmin) {
-          await sock.sendMessage(chat, { text: "⚠️ Please slow down; anti-spam protection is enabled." }, { quoted: message });
+          await sock.sendMessage(chat, { text: groupSettings.antiflood ? "🌊 Anti-flood: please slow down." : "⚠️ Please slow down; anti-spam protection is enabled." }, { quoted: message });
         }
         return;
       }

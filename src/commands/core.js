@@ -126,3 +126,5 @@ import "./advanced.js";
 import "./bunny-pack.js";
 
 import "./extended-pack.js";
+
+import "./safe-pack.js";

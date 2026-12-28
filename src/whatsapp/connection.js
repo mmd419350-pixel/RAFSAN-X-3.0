@@ -113,6 +113,8 @@ async function handleIncoming(sock, message) {
 
 export async function startWhatsApp() {
   const { state, saveCreds } = await useMultiFileAuthState(".auth");
+  console.log("🔄 RAFSAN-X 3.0: Connecting to WhatsApp...");
+  console.log("📁 Session: checking saved local credentials...");
   const sock = makeWASocket({
     auth: state, logger, browser: ["RAFSAN-X", "Chrome", "3.0"],
     markOnlineOnConnect: false, syncFullHistory: false
@@ -122,27 +124,32 @@ export async function startWhatsApp() {
     if (qr && !sock.authState.creds.registered && config.ownerNumber && !reconnecting) {
       reconnecting = true;
       try {
+        console.log("📲 Session not linked. Requesting a WhatsApp pairing code...");
         await new Promise((resolve) => setTimeout(resolve, 1200));
         const code = await sock.requestPairingCode(digits(config.ownerNumber));
-        console.log("\n🔗 RAFSAN-X Pairing Code:", code, "\n");
+        console.log("\n╭━━〔 RAFSAN-X LINK DEVICE 〕━━╮");
+        console.log("┃ 🔐 Pairing Code:", code);
+        console.log("┃ WhatsApp → Linked Devices → Link with phone number");
+        console.log("╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯\n");
+        console.log("⚠️ Keep this code private. Never share it with anyone.");
       } catch (error) {
-        console.error("Pairing code request failed:", error.message);
+        console.error("❌ Pairing code request failed:", error.message);\n        console.error("Check OWNER_NUMBER (country code + number, digits only) and try again.");
       } finally {
         reconnecting = false;
       }
     }
-    if (connection === "open") console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
+    if (connection === "connecting") console.log("🔄 WhatsApp connection is being established...");\n    if (connection === "open") {\n      console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");\n      console.log("💾 Session credentials are saved locally in .auth.");\n      console.log("🤖 Bot is ready. Send .menu to view commands.");\n    }
     if (connection === "close") {
       const status = lastDisconnect?.error?.output?.statusCode;
       if (status === DisconnectReason.loggedOut) {
-        console.error("WhatsApp session logged out. Remove local .auth only if you intend to pair again.");
+        console.error("❌ WhatsApp session logged out. Pair again only if you intended to unlink this device.");
         return;
       }
       if (!reconnecting) {
         reconnecting = true;
         setTimeout(() => {
           reconnecting = false;
-          startWhatsApp().catch((error) => console.error("Reconnect failed:", error));
+          console.log("🔁 Reconnecting to WhatsApp...");\n          startWhatsApp().catch((error) => console.error("❌ Reconnect failed:", error));
         }, 2500);
       }
     }

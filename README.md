@@ -8,7 +8,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Baileys](https://img.shields.io/badge/ENGINE-BAILEYS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
-[![Commands](https://img.shields.io/badge/COMMANDS-286-00E5FF?style=for-the-badge)](#-command-matrix)
+[![Commands](https://img.shields.io/badge/COMMANDS-287-00E5FF?style=for-the-badge)](#-command-matrix)
 [![Architecture](https://img.shields.io/badge/ARCHITECTURE-MODULAR-8A2BE2?style=for-the-badge)](#-system-map)
 [![Runtime](https://img.shields.io/badge/RUNTIME-NODE_20%2B-111111?style=for-the-badge)](#-installation)
 
@@ -275,7 +275,7 @@ README.md
 
 </div>
 
-### Bot access modes
+- `.autotyping on/off/status` — owner-controlled typing presence before command replies.\n\n### Bot access modes
 
 Owner-only command: `.mode` (aliases: `.botmode`, `.setmode`). Run it without an argument to view the current mode.
 

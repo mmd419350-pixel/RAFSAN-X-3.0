@@ -40,7 +40,7 @@ add("yesterday","ULTIMATE-TOOLS","Show yesterday's date in Bangladesh",async(ctx
 add("month","ULTIMATE-TOOLS","Show current month",async(ctx)=>send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,month:"long",year:"numeric"}).format(new Date())),["mnth"]);
 add("year","ULTIMATE-TOOLS","Show current year",async(ctx)=>send(ctx,new Intl.DateTimeFormat("en-GB",{timeZone:config.timezone,year:"numeric"}).format(new Date())));
 add("uuidgen","ULTIMATE-TOOLS","Generate a UUID",async(ctx)=>send(ctx,randomUUID()),["udg"]);
-add("base64","TOOLS","Encode text as Base64",async(ctx)=>{const s=arg(ctx);return send(ctx,s?Buffer.from(s,"utf8").toString("base64"):"Usage: .base64 <text>"),["bs6"]);
+add("base64","TOOLS","Encode text as Base64",async(ctx)=>{const s=arg(ctx);return send(ctx,s?Buffer.from(s,"utf8").toString("base64"):"Usage: .base64 <text>");},["bs6"]);
 add("urlencode2","ULTIMATE-TOOLS","URL-encode text",async(ctx)=>send(ctx,arg(ctx)?encodeURIComponent(arg(ctx)):"Usage: .urlencode2 <text>"),["urln"]);
 add("urldecode","UTILITY","Decode URL-encoded text",async(ctx)=>{try{return send(ctx,decodeURIComponent(arg(ctx)));}catch{return send(ctx,"Invalid encoded text.");}},["urld"]);
 add("md5","ULTIMATE-TOOLS","Create an MD5 digest of text",async(ctx)=>send(ctx,arg(ctx)?createHash("md5").update(arg(ctx)).digest("hex"):"Usage: .md5 <text>"));

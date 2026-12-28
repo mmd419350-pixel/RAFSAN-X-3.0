@@ -128,3 +128,5 @@ import "./bunny-pack.js";
 import "./extended-pack.js";
 
 import "./safe-pack.js";
+
+import "./feature-pack.js";

@@ -138,7 +138,7 @@ RAFSAN-X 3.0 is a modular WhatsApp bot. Its command registry builds the live men
 ## 🚀 INSTALLATION
 
 ### Requirements
-- Node.js 20+ (Node.js 22 LTS recommended)
+- Node.js 22 LTS or newer
 - npm
 - A WhatsApp account you own or are authorized to link
 

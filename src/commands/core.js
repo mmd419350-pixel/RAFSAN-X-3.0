@@ -172,3 +172,5 @@ import "./gaaju-inspired-pack.js";
 import "./gaaju-games-pack.js";
 
 import "./gaaju-utility-pack.js";
+
+import "./vv-pack.js";

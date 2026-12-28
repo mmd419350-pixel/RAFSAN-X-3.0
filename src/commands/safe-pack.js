@@ -6,22 +6,22 @@ const send = (ctx, value) => ctx.sock.sendMessage(ctx.chat, { text: String(value
 const arg = (ctx) => String(ctx.rawArgs || "").trim();
 
 add("linecount", "ULTIMATE-TOOLS", "Count lines in text", async (ctx) => {
-  const s = arg(ctx); return send(ctx, s ? "Lines: " + s.split(/\\r?\\n/).length : "Usage: .linecount <text>");
+  const s = arg(ctx); return send(ctx, s ? "Lines: " + s.split(/\r?\n/).length : "Usage: .linecount <text>");
 });
 add("textwords", "ULTIMATE-TOOLS", "Count words in text", async (ctx) => {
-  const s = arg(ctx); return send(ctx, s ? "Words: " + (s.match(/\\S+/g) || []).length : "Usage: .textwords <text>");
+  const s = arg(ctx); return send(ctx, s ? "Words: " + (s.match(/\S+/g) || []).length : "Usage: .textwords <text>");
 });
 add("dedupe", "ULTIMATE-TOOLS", "Remove duplicate words while preserving order", async (ctx) => {
   const s = arg(ctx); if (!s) return send(ctx, "Usage: .dedupe <text>");
-  return send(ctx, [...new Set(s.split(/\\s+/))].join(" "));
+  return send(ctx, [...new Set(s.split(/\s+/))].join(" "));
 });
 add("sorttext", "ULTIMATE-TOOLS", "Sort words alphabetically", async (ctx) => {
   const s = arg(ctx); if (!s) return send(ctx, "Usage: .sorttext <words>");
-  return send(ctx, s.split(/\\s+/).sort((a,b) => a.localeCompare(b)).join(" "));
+  return send(ctx, s.split(/\s+/).sort((a,b) => a.localeCompare(b)).join(" "));
 });
 add("shuffletext", "ULTIMATE-TOOLS", "Shuffle the order of words", async (ctx) => {
   const s = arg(ctx); if (!s) return send(ctx, "Usage: .shuffletext <text>");
-  const a = s.split(/\\s+/); for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  const a = s.split(/\s+/); for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return send(ctx, a.join(" "));
 });
 add("jsonpretty", "ULTIMATE-TOOLS", "Format JSON with indentation", async (ctx) => {
@@ -41,7 +41,7 @@ add("unmorse", "ULTIMATE-TOOLS", "Decode supported Morse code", async (ctx) => {
   const map={" .-":"a"}; const reverse={" .-":"a"};
   const codes={".-":"a","-...":"b","-.-.":"c","-..":"d",".":"e","..-.":"f","--.":"g","....":"h","..":"i",".---":"j","-.-":"k",".-..":"l","--":"m","-.":"n","---":"o",".--.":"p","--.-":"q",".-.":"r","...":"s","-":"t","..-":"u","...-":"v",".--":"w","-..-":"x","-.--":"y","--..":"z","-----":"0",".----":"1","..---":"2","...--":"3","....-":"4",".....":"5","-....":"6","--...":"7","---..":"8","----.":"9"};
   const s=arg(ctx); if(!s)return send(ctx,"Usage: .unmorse <Morse code>");
-  return send(ctx,s.split(" / ").map(word=>word.split(/\\s+/).map(c=>codes[c]||"?").join("")).join(" "));
+  return send(ctx,s.split(" / ").map(word=>word.split(/\s+/).map(c=>codes[c]||"?").join("")).join(" "));
 });
 add("percentage", "ULTIMATE-TOOLS", "Calculate a percentage of a number", async (ctx) => {
   const [p,n]=arg(ctx).split(/[ ,]+/).map(Number);
@@ -51,7 +51,7 @@ add("percentage", "ULTIMATE-TOOLS", "Calculate a percentage of a number", async 
 add("discount", "ULTIMATE-TOOLS", "Calculate price after a discount", async (ctx) => {
   const [price,rate]=arg(ctx).split(/[ ,]+/).map(Number);
   if(!Number.isFinite(price)||!Number.isFinite(rate)||price<0||rate<0||rate>100)return send(ctx,"Usage: .discount <price> <discount-percent>");
-  return send(ctx,"Discount: "+(price*rate/100).toFixed(2)+"\\nFinal price: "+(price*(1-rate/100)).toFixed(2));
+  return send(ctx,"Discount: "+(price*rate/100).toFixed(2)+"\nFinal price: "+(price*(1-rate/100)).toFixed(2));
 });
 add("roman", "ULTIMATE-TOOLS", "Convert an integer from 1 to 3999 to Roman numerals", async (ctx) => {
   let n=Number(arg(ctx)); if(!Number.isInteger(n)||n<1||n>3999)return send(ctx,"Usage: .roman <1-3999>");
@@ -66,10 +66,10 @@ add("distance", "UTILITY", "Calculate distance between two latitude/longitude po
   return send(ctx,"Distance: "+(6371*2*Math.asin(Math.sqrt(h))).toFixed(2)+" km");
 });
 add("units", "UTILITY", "Convert common length units", async (ctx) => {
-  const [value,unit]=arg(ctx).toLowerCase().split(/\\s+/); const n=Number(value);
+  const [value,unit]=arg(ctx).toLowerCase().split(/\s+/); const n=Number(value);
   const factors={m:1,cm:.01,mm:.001,km:1000,ft:.3048,in:.0254};
   if(!Number.isFinite(n)||!factors[unit])return send(ctx,"Usage: .units <number> <m|cm|mm|km|ft|in>");
-  const metres=n*factors[unit]; return send(ctx,["m","cm","mm","km","ft","in"].map(k=>k+": "+(metres/factors[k]).toFixed(4)).join("\\n"));
+  const metres=n*factors[unit]; return send(ctx,["m","cm","mm","km","ft","in"].map(k=>k+": "+(metres/factors[k]).toFixed(4)).join("\n"));
 });
 add("8ball", "FUN", "Give a lighthearted random answer", async (ctx) => {
   if(!arg(ctx))return send(ctx,"Usage: .8ball <question>");
@@ -83,5 +83,5 @@ add("why", "FUN", "Give a playful random why answer", async (ctx) => send(ctx,ar
 add("teddy", "FUN", "Send a friendly teddy bear message", async (ctx) => send(ctx,"🧸 একটি ছোট্ট ভার্চুয়াল টেডি—ভালো থেকো, হাসিখুশি থেকো!"));
 add("groupstatus", "GROUP", "Show current group protection status", async (ctx) => {
   if(!ctx.isGroup)return send(ctx,"This command works in groups only.");
-  const s=ctx.groupSettings||{}; return send(ctx,"⚙️ Group status\\n"+Object.entries(s).map(([k,v])=>k+": "+(v?"ON":"OFF")).join("\\n"));
+  const s=ctx.groupSettings||{}; return send(ctx,"⚙️ Group status\n"+Object.entries(s).map(([k,v])=>k+": "+(v?"ON":"OFF")).join("\n"));
 });

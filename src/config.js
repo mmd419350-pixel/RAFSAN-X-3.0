@@ -6,6 +6,7 @@ export const config = Object.freeze({
   ownerName: process.env.OWNER_NAME?.trim() || "RAFSAN X",
   adminName: process.env.ADMIN_NAME?.trim() || "NOT SET",
   ownerNumber: numberOrEmpty(process.env.OWNER_NUMBER),
+  pairingNumber: numberOrEmpty(process.env.PAIRING_NUMBER || process.env.OWNER_NUMBER),
   timezone: process.env.TIMEZONE || "Asia/Dhaka",
   language: process.env.LANGUAGE || "en",
   mode: process.env.BOT_MODE || "private",

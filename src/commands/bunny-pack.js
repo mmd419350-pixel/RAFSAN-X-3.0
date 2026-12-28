@@ -70,12 +70,6 @@ add("tagall", "GROUP", "Mention all group members", async (ctx) => {
   const note = arg(ctx) || "সবার দৃষ্টি আকর্ষণ করছি।";
   return send(ctx, "📣 " + note + "\n" + ids.map((id) => "• @" + jidNum(id)).join(" "), { mentions: ids });
 }, ["everyone", "totag"]);
-add("tagadmins", "GROUP", "Mention group admins", async (ctx) => {
-  if (!await groupOnly(ctx)) return;
-  const m = await ctx.sock.groupMetadata(ctx.chat);
-  const ids = m.participants.filter((p) => p.admin).map((p) => p.id);
-  return send(ctx, "🛡️ Admins: " + ids.map((id) => "@" + jidNum(id)).join(" "), { mentions: ids });
-}, ["admin"]);
 add("rules", "GROUP", "Show saved group rules", async (ctx) => {
   if (!await groupOnly(ctx)) return;
   return send(ctx, ctx.store.get("rules:" + ctx.chat, "📜 এই গ্রুপের নিয়ম এখনো সেট করা হয়নি।"));
@@ -110,11 +104,6 @@ add("url", "TOOLS", "Validate and display a URL", async (ctx) => {
     return send(ctx, "🔗 Valid URL: " + u.href);
   } catch { return send(ctx, "ব্যবহার: .url https://example.com"); }
 });
-add("wordcount", "TOOLS", "Count words and characters", async (ctx) => {
-  const value = arg(ctx);
-  if (!value) return send(ctx, "ব্যবহার: .wordcount <text>");
-  return send(ctx, "Words: " + value.split(/\s+/).filter(Boolean).length + "\nCharacters: " + [...value].length);
-});
 add("compliment", "FUN", "Send a positive compliment", async (ctx) => send(ctx, "✨ " + (arg(ctx) || "তোমার ভালো ব্যবহার আশেপাশের পরিবেশকে সুন্দর করে তোলে।")));
 add("roastme", "FUN", "A gentle playful roast", async (ctx) => send(ctx, "😄 তুমি এত ব্যস্ত যে নিজের মেসেজের রিপ্লাই দিতেও রিমাইন্ডার লাগে!"));
 add("truth", "FUN", "Give a friendly truth question", async (ctx) => send(ctx, "💬 Truth: এমন কোন ভালো অভ্যাস আছে যা তুমি শুরু করতে চাও?"));
@@ -131,12 +120,12 @@ add("setwelcome", "GROUP", "Set the welcome message", async (ctx) => {
   const value = arg(ctx);
   if (!value || value.length > 800) return send(ctx, "ব্যবহার: .setwelcome <message>");
   await ctx.store.set("welcomeText:" + ctx.chat, value);
-  return send(ctx, "✅ Welcome text saved. (Join-event custom text will be used after connection handler update.)");
+  return send(ctx, "✅ Welcome text saved.");
 });
 add("setgoodbye", "GROUP", "Set the goodbye message", async (ctx) => {
   if (!await adminOnly(ctx)) return;
   const value = arg(ctx);
   if (!value || value.length > 800) return send(ctx, "ব্যবহার: .setgoodbye <message>");
   await ctx.store.set("goodbyeText:" + ctx.chat, value);
-  return send(ctx, "✅ Goodbye text saved. (Leave-event custom text will be used after connection handler update.)");
+  return send(ctx, "✅ Goodbye text saved.");
 });

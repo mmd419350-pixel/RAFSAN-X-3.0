@@ -93,8 +93,8 @@ for (const [name, label] of [["antilink", "Anti-link"], ["antispam", "Anti-spam"
 }
 command("groupstatus", "GROUP", "Show group feature settings", async (ctx) => {
   if (!ctx.isGroup) return reply(ctx, "This command works in groups only.");
-  const s = ctx.groupSettings;
-  return reply(ctx, `⚙️ Group settings\nAnti-link: ${s.antilink ? "ON" : "OFF"}\nAnti-spam: ${s.antispam ? "ON" : "OFF"}\nWelcome: ${s.welcome ? "ON" : "OFF"}\nGoodbye: ${s.goodbye ? "ON" : "OFF"}`);
+  const s = ctx.groupSettings || {};
+  return reply(ctx, `╭━━〔 GROUP STATUS 〕━━╮\n🔗 Anti-link: ${s.antilink ? "ON" : "OFF"}\n🚦 Anti-spam: ${s.antispam ? "ON" : "OFF"}\n🌊 Anti-flood: ${s.antiflood ? "ON" : "OFF"}\n⏱️ Slowmode: ${s.slowmodeSeconds ? s.slowmodeSeconds + "s" : "OFF"}\n🖼️ Anti-media: ${s.antimedia ? "ON" : "OFF"}\n↪️ Anti-forward: ${s.antiforward ? "ON" : "OFF"}\n📣 Anti-mention: ${s.antimention ? "ON" : "OFF"}\n👋 Welcome: ${s.welcome ? "ON" : "OFF"}\n👋 Goodbye: ${s.goodbye ? "ON" : "OFF"}\n╰━━━━━━━━━━━━━━━━━━╯`);
 });
 command("autoreply", "GENERAL", "Toggle simple automatic reply", async (ctx) => {
   if (!isOwner(ctx)) return reply(ctx, "⛔ Owner only.");
@@ -130,3 +130,5 @@ import "./extended-pack.js";
 import "./safe-pack.js";
 
 import "./feature-pack.js";
+
+import "./mega-pack.js";

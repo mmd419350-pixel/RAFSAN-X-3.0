@@ -137,7 +137,6 @@ External search commands depend on their public upstream services and may be tem
 
 - `.autoreact on/off`, `.setreact ❤️` — automatic reactions and custom emoji.
 - `.autotyping on/off/status` — owner-controlled typing presence before command replies.
-- `.autotyping on/off/status` — owner-controlled typing presence before command replies.
 - `.addreply keyword | response`, `.delreply keyword`, `.listreply` — keyword-based auto replies.
 - `.addbadword`, `.delbadword`, `.listbadwords`, `.antibadword on/off` — group word filter.
 - `.antisticker`, `.antitag`, `.antidemote`, `.antipromote` — group protections (requires bot admin rights).
@@ -328,6 +327,15 @@ src/
  │   ├─ safe-pack.js
  │   ├─ feature-pack.js
  │   ├─ mega-pack.js
+ │   ├─ automation-pack.js
+ │   ├─ media-pack.js
+ │   ├─ gaaju-inspired-pack.js
+ │   ├─ gaaju-games-pack.js
+ │   ├─ gaaju-utility-pack.js
+ │   ├─ vv-pack.js
+ │   ├─ font-pack.js
+ │   ├─ npm-pack.js
+ │   ├─ join-requests-pack.js
  │   └─ registry.js
  ├─ menu/
  │   └─ renderer.js

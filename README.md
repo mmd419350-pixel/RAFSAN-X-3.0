@@ -8,7 +8,7 @@
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-Baileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/)
-[![Commands](https://img.shields.io/badge/COMMANDS-125-00E5FF?style=for-the-badge)](#-command-dashboard)
+[![Commands](https://img.shields.io/badge/COMMANDS-145-00E5FF?style=for-the-badge)](#-command-dashboard)
 [![Status](https://img.shields.io/badge/PROJECT-MODULAR-8A2BE2?style=for-the-badge)](#-features)
 
 ```text
@@ -17,7 +17,7 @@
 ║  STATUS    : ONLINE-READY                    ║
 ║  ENGINE    : NODE.JS + BAILEYS                ║
 ║  PREFIX    : .                                ║
-║  COMMANDS  : 125 REGISTERED                   ║
+║  COMMANDS  : 145 REGISTERED                   ║
 ║  ACCESS    : OWNER / GROUP PERMISSIONS        ║
 ╚══════════════════════════════════════════════╝
 ```
@@ -33,7 +33,7 @@
 RAFSAN-X 3.0 is a modular WhatsApp automation project. Commands are registered from separate command packs and the WhatsApp `.menu` is generated from the actual runtime registry.
 
 > [!IMPORTANT]
-> **125 primary commands** are currently registered in the source command packs (aliases are shortcuts and are not counted separately). The live `.menu` is the final authority after the bot starts successfully. Features requiring external services are not described as active until their integrations are added and tested.
+> **145 primary commands** are currently registered in the source command packs (aliases are shortcuts and are not counted separately). The live `.menu` is the final authority after the bot starts successfully. Features requiring external services are not described as active until their integrations are added and tested.
 
 ## 📊 COMMAND DASHBOARD
 
@@ -45,7 +45,8 @@ RAFSAN-X 3.0 is a modular WhatsApp automation project. Commands are registered f
 | Extended text, math, date and hash tools | 37 |
 | Safe utility and fun pack | 21 |
 | Bunny-XMD inspired group, tools and fun pack | 24 |
-| **TOTAL** | **125** |
+| Uncommon group, media, fun and utility pack | 20 |
+| **TOTAL** | **145** |
 
 ### 🧰 What has been added
 
@@ -68,6 +69,16 @@ RAFSAN-X 3.0 is a modular WhatsApp automation project. Commands are registered f
 - **Media:** `.sticker`, `.toimg`, `.play`.
 - **General / games / quotes:** `.time`, `.date`, `.coinflip`, `.dice`, `.quote`, `.riddle`, `.answer`, `.bestfriend`, `.bot`.
 - **Aliases:** shortcuts such as `.help`, `.commands`, `.p`, `.flip`, `.link`, `.admin`, `.s`, `.img`, `.song`, `.ytaudio`.
+
+
+### 🧬 Uncommon feature pack — 20 commands
+
+`grouphealth`, `antiflood`, `groupnote`, `setgroupnote`, `poll`, `choose`, `team`, `decision`, `textborder`, `emojimix`, `hexcolor`, `passwordgen`, `wordoftheday`, `groupwelcome`, `groupgoodbye`, `adminlist`, `mediainfo`, `quoteformat`, `serverstatus`, `mysettings`.
+
+- **Group protection:** `.antiflood on/off` now has an incoming-message rate check in the WhatsApp handler; `.grouphealth` summarizes member/admin counts and protection settings.
+- **Group collaboration:** `.poll question | option 1 | option 2`, saved group notes, welcome/goodbye previews, admin directory.
+- **Uncommon tools:** random team split, choice helper, Unicode text frame, color-code to RGB, locally generated password string and vocabulary drop.
+- **Media inspection:** `.mediainfo` reads basic metadata from a replied media message; it does not download or expose private media.
 
 ## ✨ FEATURES
 

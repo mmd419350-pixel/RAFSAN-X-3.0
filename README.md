@@ -1,100 +1,138 @@
+<div align="center">
+
 # ⚡ RAFSAN-X 3.0
 
-A modular WhatsApp bot built with Node.js and Baileys. This repository is an active project: the command menu is generated from the commands that are actually registered at runtime.
+### `[ SYSTEM ONLINE • WHATSAPP AUTOMATION ]`
 
-> **Important:** Not every command shown in inspiration menus is implemented. The live `.menu` output is the authoritative list. Commands requiring third-party APIs are not advertised as working until their integrations are configured and tested.
+**A modular WhatsApp bot built with Node.js + Baileys**
 
-## Features currently implemented
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Baileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/)
+[![Commands](https://img.shields.io/badge/COMMANDS-125-00E5FF?style=for-the-badge)](#-command-dashboard)
+[![Status](https://img.shields.io/badge/PROJECT-MODULAR-8A2BE2?style=for-the-badge)](#-features)
 
-- WhatsApp pairing-code login and saved local session credentials.
-- Automatic reconnect handling and readable terminal connection messages.
-- Dynamic command registry, aliases, and generated command menu.
-- Owner-only public/private mode, prefix and auto-reply controls.
-- Group information, member/admin counts, role display, rules and welcome/goodbye text.
-- Group admin controls: kick, promote, demote, group name/description, invite link reset, announcement mode and admin/member mentions.
-- Group anti-link and basic anti-spam toggles, welcome and goodbye toggles.
-- Text utilities, number conversions, date/time, hashes, JSON formatting, Morse code and simple calculations.
-- Sticker creation from replied images and static sticker-to-PNG conversion.
-- YouTube search/audio command `.play` (subject to provider availability, copyright and platform restrictions).
+```text
+╔══════════════════════════════════════════════╗
+║             RAFSAN-X 3.0 // CORE             ║
+║  STATUS    : ONLINE-READY                    ║
+║  ENGINE    : NODE.JS + BAILEYS                ║
+║  PREFIX    : .                                ║
+║  COMMANDS  : 125 REGISTERED                   ║
+║  ACCESS    : OWNER / GROUP PERMISSIONS        ║
+╚══════════════════════════════════════════════╝
+```
 
-## Requirements
+**FAST • MODULAR • CONFIGURABLE • SECURITY-AWARE**
 
-- Node.js 20+ (Node 22 LTS is recommended for current dependency compatibility)
+</div>
+
+---
+
+## 🧩 SYSTEM OVERVIEW
+
+RAFSAN-X 3.0 is a modular WhatsApp automation project. Commands are registered from separate command packs and the WhatsApp `.menu` is generated from the actual runtime registry.
+
+> [!IMPORTANT]
+> **125 primary commands** are currently registered in the source command packs (aliases are shortcuts and are not counted separately). The live `.menu` is the final authority after the bot starts successfully. Features requiring external services are not described as active until their integrations are added and tested.
+
+## 📊 COMMAND DASHBOARD
+
+| Command pack | Registered commands |
+|:--|--:|
+| Core / owner / group settings | 19 |
+| General utilities and mini-games | 11 |
+| Group actions, stickers and music | 13 |
+| Extended text, math, date and hash tools | 37 |
+| Safe utility and fun pack | 21 |
+| Bunny-XMD inspired group, tools and fun pack | 24 |
+| **TOTAL** | **125** |
+
+### 🧰 What has been added
+
+**Extended pack — 37 commands**
+
+`alive`, `echo`, `perf`, `charcount`, `counttext`, `alternating`, `anagram`, `average`, `median`, `binary`, `decimal`, `hexadecimal`, `octal`, `factorial`, `fibonacci`, `gcd`, `lcm`, `primecheck`, `palindrome`, `randomnumber`, `reverseword`, `sentencecase`, `titlecase`, `smallcaps`, `timestamp`, `today`, `tomorrow`, `yesterday`, `month`, `year`, `uuidgen`, `base64`, `urlencode2`, `urldecode`, `md5`, `sha1`, `sha256`.
+
+**Safe pack — 21 commands**
+
+`linecount`, `textwords`, `dedupe`, `sorttext`, `shuffletext`, `jsonpretty`, `jsonmin`, `morse`, `unmorse`, `percentage`, `discount`, `roman`, `distance`, `units`, `8ball`, `joke`, `fact`, `goodnight`, `quote2`, `why`, `teddy`.
+
+**Bunny-inspired pack — 24 commands**
+
+`activity`, `admincount`, `membercount`, `groupowner`, `myrole`, `announce`, `open`, `close`, `tagall`, `rules`, `setrules`, `calc`, `circle`, `url`, `compliment`, `roastme`, `truth`, `dare`, `wouldyou`, `uptime`, `version`, `botinfo`, `setwelcome`, `setgoodbye`.
+
+### ⚙️ Main existing command groups
+
+- **Core:** `.menu`, `.ping`, `.owner`, `.about`, `.runtime`, `.prefix`, `.setprefix`, `.mode`, `.autoreply`, `.setautoreply`.
+- **Group:** `.groupinfo`, `.admins`, `.antilink`, `.antispam`, `.welcome`, `.goodbye`, `.groupstatus`, `.kick`, `.promote`, `.demote`, `.groupname`, `.groupdesc`, `.grouplink`, `.revokelink`, `.mute`, `.unmute`, `.tagadmins`.
+- **Media:** `.sticker`, `.toimg`, `.play`.
+- **General / games / quotes:** `.time`, `.date`, `.coinflip`, `.dice`, `.quote`, `.riddle`, `.answer`, `.bestfriend`, `.bot`.
+- **Aliases:** shortcuts such as `.help`, `.commands`, `.p`, `.flip`, `.link`, `.admin`, `.s`, `.img`, `.song`, `.ytaudio`.
+
+## ✨ FEATURES
+
+- WhatsApp pairing-code connection flow and readable terminal status messages.
+- Local session credential persistence in `.auth/`.
+- Automatic reconnect handling and connection-state logs.
+- Dynamic command registry, aliases and generated command menu.
+- Owner-controlled bot mode, prefix and auto-reply settings.
+- Group metadata, member/admin counts, role display and saved group rules.
+- Permission-checked group moderation and group settings.
+- Text processing, number conversion, date/time, JSON, Morse, hashing and calculation tools.
+- Sticker creation from a replied image and static sticker-to-PNG conversion.
+- YouTube search/audio command (availability depends on the upstream provider).
+
+## 🚀 INSTALLATION
+
+### Requirements
+- Node.js 20+ (Node.js 22 LTS recommended)
 - npm
-- A WhatsApp account that you own or are authorized to link
+- A WhatsApp account you own or are authorized to link
 
-## Local setup
+### Setup
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/mmd419350-pixel/RAFSAN-X-3.0.git
-   cd RAFSAN-X-3.0
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Copy `.env.example` to `.env` and edit the values:
-   ```bash
-   cp .env.example .env
-   ```
-4. Start the bot:
-   ```bash
-   npm start
-   ```
-5. When a pairing code appears in the terminal, open WhatsApp → **Linked Devices** → **Link a Device** → **Link with phone number instead**, then enter the code.
+```bash
+git clone https://github.com/mmd419350-pixel/RAFSAN-X-3.0.git
+cd RAFSAN-X-3.0
+npm install
+cp .env.example .env
+```
 
-After a successful link, the credentials are stored in the local `.auth/` directory and reused on restart. Do not delete `.auth/` unless you intentionally want to pair again.
+Edit `.env`, then start:
 
-## Configuration
+```bash
+npm start
+```
+
+### WhatsApp pairing
+1. Start the bot and wait for the pairing code in the terminal.
+2. Open WhatsApp on your phone.
+3. Go to **Linked Devices → Link a Device**.
+4. Select **Link with phone number instead**.
+5. Enter the code shown in your own terminal.
+
+The session is saved locally in `.auth/` and reused on later starts. Keep that folder private.
+
+## 🔧 CONFIGURATION
 
 | Variable | Purpose | Default |
 |---|---|---|
 | `BOT_NAME` | Bot display name | `RAFSAN-X 3.0` |
 | `PREFIX` | Command prefix | `.` |
-| `OWNER_NAME` | Owner display label | `RAFSAN X` |
-| `ADMIN_NAME` | Admin display label | `NOT SET` |
-| `OWNER_NUMBER` | Owner number, country code + digits only | empty |
+| `OWNER_NAME` | Owner label | `RAFSAN X` |
+| `ADMIN_NAME` | Admin label | `NOT SET` |
+| `OWNER_NUMBER` | Owner number (country code + digits) | Empty |
 | `TIMEZONE` | Time zone | `Asia/Dhaka` |
 | `LANGUAGE` | Menu language setting | `en` |
 | `BOT_MODE` | `private` or `public` | `private` |
 | `MENU_MEDIA` | `image`, `video` or `text` | `image` |
-| `MENU_IMAGE_URL` | Menu image URL | repository artwork |
-| `MENU_VIDEO_URL` | Direct MP4 URL when video mode is selected | empty |
+| `MENU_IMAGE_URL` | Menu image URL | Repository artwork |
+| `MENU_VIDEO_URL` | Direct MP4 URL for video mode | Empty |
 | `LOG_LEVEL` | Pino log level | `silent` |
 
-The owner number must be entered in international format with digits only. For Bangladesh, use the country code `880` and omit the leading local zero. Do not add spaces or a plus sign.
+For a Bangladesh owner number, use country code `880` and omit the first local zero. Enter digits only—no plus sign or spaces.
 
-## Commands
-
-Use `.menu` in WhatsApp to see all registered commands and aliases. Common commands include:
-
-### General and owner
-- `.menu`, `.ping`, `.alive`, `.about`, `.runtime`, `.uptime`, `.version`, `.botinfo`
-- `.prefix`, `.setprefix`, `.mode public|private`
-- `.autoreply on|off`, `.setautoreply <text>`
-
-### Group
-- `.groupinfo`, `.admins`, `.admincount`, `.membercount`, `.groupowner`, `.myrole`
-- `.antilink on|off`, `.antispam on|off`, `.welcome on|off`, `.goodbye on|off`, `.groupstatus`
-- `.kick`, `.promote`, `.demote` (reply to or mention one member)
-- `.groupname`, `.groupdesc`, `.grouplink`, `.revokelink`, `.mute`, `.unmute`
-- `.tagadmins`, `.tagall`, `.announce`, `.open`, `.close`, `.rules`, `.setrules`
-
-### Media and music
-- `.sticker` (reply to an image)
-- `.toimg` (reply to a static sticker)
-- `.play <song name>` (YouTube availability may vary)
-
-### Utilities
-- `.time`, `.date`, `.calc`, `.circle`, `.distance`, `.units`
-- `.reverse`, `.uppercase`, `.lowercase`, `.wordcount`, `.linecount`, `.textwords`
-- `.jsonpretty`, `.jsonmin`, `.morse`, `.unmorse`, `.base64`, `.urlencode2`, `.urldecode`
-- `.binary`, `.decimal`, `.hexadecimal`, `.octal`, `.roman`
-- `.average`, `.median`, `.percentage`, `.discount`, `.factorial`, `.fibonacci`, `.gcd`, `.lcm`, `.primecheck`
-- `.md5`, `.sha1`, `.sha256`, `.uuidgen`, `.timestamp`
-
-## Running checks
+## 🧪 PROJECT CHECKS
 
 ```bash
 npm run check
@@ -102,42 +140,64 @@ npm test
 npm run menu
 ```
 
-GitHub Actions runs the project checks on pushes and pull requests. A successful syntax check does not replace a live WhatsApp pairing and command test.
+A successful local check or GitHub Actions run does not replace a real WhatsApp pairing and command-by-command test.
 
-## Hosting
+## 🖥️ HOSTING NOTES
 
-The project can run on a Node.js hosting panel that supports persistent storage and long-running processes. Set the startup command to `npm start`, use Node.js 22 LTS if available, and make sure the `.auth/` directory persists between restarts. Do not run multiple bot instances using the same session directory.
+The project can run on a Node.js hosting panel that supports persistent storage and long-running processes.
 
-## Session and connection messages
+- Startup command: `npm start`
+- Use Node.js 22 LTS where available.
+- Keep `.auth/` persistent between restarts.
+- Do not run multiple instances against the same session directory.
 
-The terminal displays messages for:
-- Starting and checking saved session credentials.
-- Connecting to WhatsApp.
-- Pairing-code request and pairing instructions.
-- Successful connection and local credential persistence.
-- Connection close, logged-out session and reconnect attempts.
+## 🔐 SECURITY & PRIVACY
 
-Pairing codes are temporary authentication secrets. Enter them only in the official WhatsApp Linked Devices screen. Never send them to another person, paste them into public chats, or commit them to GitHub.
+- Never commit `.env`, `.auth/`, pairing codes, API keys or personal phone numbers.
+- A pairing code is a temporary authentication secret. Enter it only in the official WhatsApp Linked Devices flow.
+- Only connect accounts you own or have permission to manage.
+- Group moderation commands should be used by authorized admins and in line with group rules.
+- This project does not implement hidden tracking, private-account snooping or View Once bypass.
+- Respect third-party service terms and copyright rules.
 
-## Security and privacy
+## ⚠️ CURRENT LIMITATIONS
 
-- Keep `.env`, `.auth/`, API keys and personal phone numbers private.
-- Never upload session credentials or pairing codes.
-- Only link accounts you own or have permission to manage.
-- Group moderation commands require appropriate group permissions and should follow group rules.
-- The bot does not provide hidden tracking, private-account snooping or View Once bypass features.
-- Review third-party API terms and copyright rules before enabling media services.
+The example inspiration menus contain many features that are **not yet integrated** in this repository. In particular, AI chat/image-generation providers, social-media downloaders, external upload hosts and several advanced integrations are not currently advertised as working commands. They must be implemented with legitimate APIs and tested before being added to the live menu.
 
-## Known limitations
+YouTube audio retrieval may fail because of upstream changes, network restrictions or regional availability. Anti-spam is a basic rate limiter, not a complete security system. Baileys compatibility may change when WhatsApp updates its web protocol.
 
-- AI models, social-media downloaders, image-generation services, external upload hosts, and several commands from the example Bunny-XMD / RAFSAN-X menus are not integrated in this foundation.
-- YouTube audio retrieval can fail due to provider changes, network limits or regional restrictions.
-- Anti-spam is a basic rate limiter, not a complete moderation/security product.
-- WhatsApp may change its unofficial Web client protocol; Baileys compatibility can be affected.
-- Pairing and reconnect behavior must be verified on the actual hosting environment.
+## 📁 REPOSITORY STRUCTURE
 
-## Project
+```text
+src/
+ ├─ commands/
+ │   ├─ core.js
+ │   ├─ utility.js
+ │   ├─ advanced.js
+ │   ├─ extended-pack.js
+ │   ├─ safe-pack.js
+ │   ├─ bunny-pack.js
+ │   └─ registry.js
+ ├─ menu/
+ ├─ whatsapp/
+ ├─ store/
+ └─ index.js
+assets/
+.github/workflows/
+README.md
+package.json
+```
 
-Repository: https://github.com/mmd419350-pixel/RAFSAN-X-3.0
+---
 
-Built for personal and authorized use. Contributions should include tests and must not expose credentials.
+<div align="center">
+
+### ⚡ RAFSAN-X 3.0 // END OF TRANSMISSION
+
+**FAST • STABLE • MODULAR**
+
+Repository: [mmd419350-pixel/RAFSAN-X-3.0](https://github.com/mmd419350-pixel/RAFSAN-X-3.0)
+
+<sub>Built for personal and authorized use.</sub>
+
+</div>

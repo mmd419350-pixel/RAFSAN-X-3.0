@@ -40,9 +40,10 @@ async function handleIncoming(sock, message) {
   if (message.key?.fromMe && !isSelfChat) return;
   if (!chat || chat === "status@broadcast") return;
   const isGroup = chat.endsWith("@g.us");
-  const senderJid = message.key.participant || chat;
+  const senderJid = message.key.participant || (isSelfChat ? sock.user?.id || chat : chat);
   const sender = jidNumber(senderJid);
-  const owner = Boolean(config.ownerNumber) && sender.endsWith(config.ownerNumber);
+  // Messages in the bot account's own "Message yourself" chat are owner-originated.
+  const owner = isSelfChat || (Boolean(config.ownerNumber) && sender.endsWith(config.ownerNumber));
   const body = extractText(message).trim();
   const messageContent = message.message || {};
   const hasMedia = Boolean(messageContent.imageMessage || messageContent.videoMessage || messageContent.audioMessage || messageContent.documentMessage || messageContent.stickerMessage);

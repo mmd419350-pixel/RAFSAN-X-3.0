@@ -1,0 +1,152 @@
+import makeWASocket, { DisconnectReason, useMultiFileAuthState } from "@whiskeysockets/baileys";
+import pino from "pino";
+import { config } from "../config.js";
+import { JsonStore } from "../store/json-store.js";
+import { getCommand } from "../commands/registry.js";
+import "../commands/core.js";
+
+const logger = pino({ level: process.env.LOG_LEVEL || "silent" });
+const globalStore = await new JsonStore("data/bot.json", {
+  autoreply: false,
+  autoreplyText: "Thanks for your message! I'll get back to you soon.",
+  mode: config.mode,
+  prefix: config.prefix
+}).load();
+
+const groupStore = await new JsonStore("data/groups.json", {}).load();
+let reconnecting = false;
+
+const digits = (value) => String(value || "").replace(/\D/g, "");
+const jidNumber = (jid) => String(jid || "").split("@")[0].split(":")[0];
+
+function extractText(message) {
+  const msg = message.message || {};
+  return msg.conversation ||
+    msg.extendedTextMessage?.text ||
+    msg.imageMessage?.caption ||
+    msg.videoMessage?.caption ||
+    msg.documentMessage?.caption ||
+    msg.buttonsResponseMessage?.selectedButtonId ||
+    msg.listResponseMessage?.singleSelectReply?.selectedRowId ||
+    "";
+}
+
+async function handleIncoming(sock, message) {
+  if (!message.message || message.key?.fromMe) return;
+  const chat = message.key.remoteJid;
+  if (!chat || chat === "status@broadcast") return;
+  const isGroup = chat.endsWith("@g.us");
+  const senderJid = message.key.participant || chat;
+  const sender = jidNumber(senderJid);
+  const owner = Boolean(config.ownerNumber) && sender.endsWith(config.ownerNumber);
+  const body = extractText(message).trim();
+  if (!body) return;
+
+  const prefix = globalStore.get("prefix", config.prefix);
+  if (!body.startsWith(prefix)) {
+    if (globalStore.get("autoreply", false) && !isGroup) {
+      const replyText = globalStore.get("autoreplyText", "");
+      if (replyText) await sock.sendMessage(chat, { text: replyText }, { quoted: message });
+    }
+    return;
+  }
+
+  const input = body.slice(prefix.length).trim();
+  const firstSpace = input.search(/\s/);
+  const name = (firstSpace === -1 ? input : input.slice(0, firstSpace)).toLowerCase();
+  const rawArgs = firstSpace === -1 ? "" : input.slice(firstSpace + 1).trim();
+  const args = rawArgs ? rawArgs.split(/\s+/) : [];
+  const command = getCommand(name);
+  if (!command) return;
+
+  let metadata = null;
+  let isAdmin = false;
+  let groupSettings = {};
+  if (isGroup) {
+    try {
+      metadata = await sock.groupMetadata(chat);
+      const participant = metadata.participants.find((p) => jidNumber(p.id) === sender);
+      isAdmin = Boolean(participant?.admin);
+      groupSettings = groupStore.get(chat, {});
+    } catch (error) {
+      logger.warn({ err: error }, "Could not load group metadata");
+    }
+  }
+
+  const ctx = {
+    sock, message, chat, sender, senderJid, body, args, rawArgs,
+    isGroup, isOwner: owner, isAdmin,
+    groupSettings,
+    store: globalStore,
+    async saveGroupSetting(key, value) {
+      const next = { ...groupStore.get(chat, {}), [key]: value };
+      await groupStore.set(chat, next);
+      ctx.groupSettings = next;
+    }
+  };
+
+  const mode = globalStore.get("mode", config.mode);
+  if (mode === "private" && !owner && !isGroup) return;
+  if (command.ownerOnly && !owner) return sock.sendMessage(chat, { text: "⛔ Owner only." }, { quoted: message });
+  try {
+    await command.execute(ctx);
+  } catch (error) {
+    logger.error({ err: error, command: name }, "Command failed");
+    await sock.sendMessage(chat, { text: "⚠️ Command failed. Check the bot logs." }, { quoted: message });
+  }
+}
+
+export async function startWhatsApp() {
+  const { state, saveCreds } = await useMultiFileAuthState(".auth");
+  const sock = makeWASocket({
+    auth: state,
+    logger,
+    browser: ["RAFSAN-X", "Chrome", "3.0"],
+    markOnlineOnConnect: false,
+    syncFullHistory: false
+  });
+
+  sock.ev.on("creds.update", saveCreds);
+  sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
+    if (qr && !sock.authState.creds.registered && config.ownerNumber && !reconnecting) {
+      reconnecting = true;
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        const code = await sock.requestPairingCode(digits(config.ownerNumber));
+        console.log("\n🔗 RAFSAN-X Pairing Code:", code, "\n");
+      } catch (error) {
+        console.error("Pairing code request failed:", error.message);
+      } finally {
+        reconnecting = false;
+      }
+    }
+
+    if (connection === "open") console.log("✅ RAFSAN-X 3.0 connected to WhatsApp.");
+    if (connection === "close") {
+      const status = lastDisconnect?.error?.output?.statusCode;
+      if (status === DisconnectReason.loggedOut) {
+        console.error("WhatsApp session logged out. Remove local .auth only if you intend to pair again.");
+        return;
+      }
+      if (!reconnecting) {
+        reconnecting = true;
+        setTimeout(() => {
+          reconnecting = false;
+          startWhatsApp().catch((error) => console.error("Reconnect failed:", error));
+        }, 2500);
+      }
+    }
+  });
+
+  sock.ev.on("messages.upsert", async ({ messages, type }) => {
+    if (type !== "notify") return;
+    for (const message of messages) {
+      try {
+        await handleIncoming(sock, message);
+      } catch (error) {
+        logger.error({ err: error }, "Incoming message handler failed");
+      }
+    }
+  });
+  return sock;
+}

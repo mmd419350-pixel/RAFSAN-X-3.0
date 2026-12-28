@@ -11,7 +11,7 @@
     "start": "node src/index.js",
     "menu": "node src/index.js --menu",
     "test": "node --test",
-    "check": "node --check src/index.js && node --check src/config.js && node --check src/commands/core.js && node --check src/commands/utility.js && node --check src/commands/advanced.js && node --check src/commands/bunny-pack.js && node --check src/commands/extended-pack.js && node --check src/commands/safe-pack.js && node --check src/commands/feature-pack.js && node --check src/commands/mega-pack.js && node --check src/commands/automation-pack.js && node --check src/whatsapp/connection.js && node --check src/menu/renderer.js && node --check src/store/json-store.js"
+    "check": "node --check src/index.js && node --check src/config.js && node --check src/commands/core.js && node --check src/commands/utility.js && node --check src/commands/advanced.js && node --check src/commands/bunny-pack.js && node --check src/commands/extended-pack.js && node --check src/commands/safe-pack.js && node --check src/commands/feature-pack.js && node --check src/commands/mega-pack.js && node --check src/commands/automation-pack.js && node --check src/whatsapp/connection.js && node --check src/menu/renderer.js && node --check src/store/json-store.js && node --check src/lib/media-api.js && node --check src/commands/media-pack.js"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^7.3.1",
@@ -21,4 +21,4 @@
     "wa-sticker-formatter": "^4.4.4",
     "yt-search": "^2.13.1"
   }
-}
+}\n

@@ -158,11 +158,15 @@ async function handleIncoming(sock, message) {
     if (mode === "dms" && isGroup) return;
     if (mode === "admins" && (!isGroup || !isAdmin)) return;
   }
+  const autoTyping = Boolean(globalStore.get("autotyping", false));
   try {
+    if (autoTyping) await sock.sendPresenceUpdate("composing", chat).catch(() => {});
     await command.execute(ctx);
   } catch (error) {
     logger.error({ err: error, command: name }, "Command failed");
     await sock.sendMessage(chat, { text: "⚠️ Command failed. Check the bot logs." }, { quoted: message });
+  } finally {
+    if (autoTyping) await sock.sendPresenceUpdate("paused", chat).catch(() => {});
   }
 }
 

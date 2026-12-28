@@ -25,3 +25,12 @@ const tools=[
 ];
 for(const [name,description,fn] of tools)add(name,name.startsWith("math")?"CALCULATOR":name.startsWith("fun")?"FUN":"TEXT-TOOLS",description,async c=>{const s=arg(c);if(!s&&!name.startsWith("fun"))return send(c,"Usage: ."+name+" <value>");try{const out=fn(s);return send(c,String(out).slice(0,3000))}catch{return send(c,"Input could not be processed.")}});
 add("riddleanswer","FUN","Answer the built-in riddle",async c=>send(c,"উত্তর: গর্ত।"));
+
+add("autotyping","AUTOMATION","Toggle typing presence before bot command replies",async c=>{
+  if(!c.isOwner)return send(c,"⛔ Owner only.");
+  const value=arg(c).toLowerCase();
+  if(!["on","off","status"].includes(value))return send(c,"⌨️ Auto-typing: "+(c.store.get("autotyping",false)?"ON":"OFF")+"\\nUse: .autotyping on/off");
+  if(value==="status")return send(c,"⌨️ Auto-typing: "+(c.store.get("autotyping",false)?"ON":"OFF"));
+  await c.store.set("autotyping",value==="on");
+  return send(c,"⌨️ Auto-typing "+value.toUpperCase()+".");
+});
